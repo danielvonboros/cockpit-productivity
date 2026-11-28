@@ -1,0 +1,87 @@
+.folder.is-drop {
+  background-color: var(--accent-soft);
+  outline: 2px dashed var(--accent);
+  outline-offset: -6px;
+}
+
+.folder-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  animation: fade 0.2s ease-out;
+}
+
+.folder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(780px, 100%);
+  max-height: 100%;
+  padding: 20px 20px 14px;
+  border-radius: 34px;
+  border: 1px solid var(--border-strong);
+  background: var(--highlight), var(--surface);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  animation: folder-open 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.folder__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folder__name {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-size: 22px;
+  font-weight: 300;
+  transition: border-color 0.15s;
+}
+
+.folder__name:hover {
+  border-bottom-color: var(--border-strong);
+}
+
+.folder__name:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.folder__count {
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.folder__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px;
+}
+
+.folder__body > .hex-board {
+  margin: auto;
+}
+
+.folder__hint {
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-faint);
+}

@@ -1,8 +1,5 @@
-/**
- * Sound and system notifications for the end of a pomodoro phase.
- * Browsers only allow audio after a user gesture, so the play button calls
- * `unlockAudio()` first.
- */
+// Ton und Systembenachrichtigung am Ende einer Pomodoro-Phase.
+// Browser erlauben Ton erst nach einem Klick, deshalb ruft der Start-Knopf zuerst `unlockAudio()` auf.
 let audio: AudioContext | undefined;
 
 export function unlockAudio() {
@@ -10,11 +7,11 @@ export function unlockAudio() {
     audio ??= new AudioContext();
     if (audio.state === 'suspended') void audio.resume();
   } catch {
-    // No Web Audio: stay silent
+    // Kein Web Audio: still bleiben
   }
 }
 
-/** Soft three-note chime, no audio file needed */
+// Weicher Dreiklang, braucht keine Audiodatei
 export function chime() {
   unlockAudio();
   if (!audio) return;
@@ -34,6 +31,10 @@ export function chime() {
   });
 }
 
+export function audioReady() {
+  return audio?.state === 'running';
+}
+
 export function notificationsSupported() {
   return typeof Notification !== 'undefined';
 }
@@ -50,10 +51,6 @@ export function notify(title: string, body: string) {
   try {
     new Notification(title, { body, icon: './favicon.svg', tag: 'cockpit-pomodoro' });
   } catch {
-    // Some contexts (e.g. file://) refuse notifications
+    // Manche Umgebungen (z. B. file://) lehnen Benachrichtigungen ab
   }
-}
-
-export function audioReady() {
-  return audio?.state === 'running';
 }

@@ -1,7 +1,7 @@
-/** Marks the dashboard's own tile drags, so they are never mistaken for a dropped link */
+// Kennzeichnet das Ziehen einer Kachel, damit es nie mit einem hereingezogenen Link verwechselt wird
 export const TILE_DRAG_TYPE = 'application/x-cockpit-tile';
 
-/** Accepts "example.com" as well as full URLs; undefined if it can't be a web address */
+// Nimmt "example.com" genauso wie ganze Adressen; undefined, wenn es keine Web-Adresse sein kann
 export function normalizeUrl(input: string): string | undefined {
   const value = input.trim();
   if (!value || /\s/.test(value)) return undefined;
@@ -16,7 +16,7 @@ export function normalizeUrl(input: string): string | undefined {
   }
 }
 
-/** "https://www.notion.so/…" → "Notion" */
+// "https://www.notion.so/…" → "Notion"
 export function titleFromUrl(url: string): string {
   const labels = new URL(url).hostname.replace(/^www\./, '').split('.');
   const name = labels.length > 1 ? labels[labels.length - 2] : labels[0];
@@ -25,7 +25,7 @@ export function titleFromUrl(url: string): string {
 
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
-/** Whether a drag may carry a link (its data can only be read on drop) */
+// Ob ein Ziehvorgang einen Link enthalten kann (lesen lässt er sich erst beim Loslassen)
 export function mayCarryLink(types: readonly string[]): boolean {
   if (types.includes(TILE_DRAG_TYPE)) return false;
   return types.includes('text/uri-list') || types.includes('text/x-moz-url') || types.includes('text/plain');
@@ -36,15 +36,13 @@ export interface DroppedLink {
   title?: string;
 }
 
-/**
- * Reads a link from a drop: the address-bar icon, a link on another page or a
- * browser bookmark all deliver text/uri-list, often with the page title as HTML.
- */
+// Liest einen Link beim Loslassen: Symbol der Adressleiste, Link einer anderen Seite oder
+// Browser-Lesezeichen liefern alle text/uri-list, oft mit dem Seitentitel als HTML.
 export function readDroppedLink(data: DataTransfer): DroppedLink | undefined {
   const candidates: string[] = [];
   let title: string | undefined;
 
-  // Firefox: "url\ntitle"
+  // Firefox liefert "Adresse\nTitel"
   const mozUrl = data.getData('text/x-moz-url');
   if (mozUrl) {
     const [url, name] = mozUrl.split(/\r?\n/);
@@ -59,7 +57,7 @@ export function readDroppedLink(data: DataTransfer): DroppedLink | undefined {
 
   if (!title) {
     const html = data.getData('text/html');
-    // Parsed into an inert document; nothing from it is rendered or run
+    // In ein inaktives Dokument geparst; davon wird nichts angezeigt oder ausgeführt
     const text = html ? new DOMParser().parseFromString(html, 'text/html').querySelector('a')?.textContent?.trim() : '';
     if (text && !normalizeUrl(text)) title = text;
   }

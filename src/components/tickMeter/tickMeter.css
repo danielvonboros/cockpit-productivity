@@ -1,0 +1,27 @@
+/* Balkenanzeige ||||||░░ */
+.ticks {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex: none;
+}
+
+.ticks i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--tick-off);
+}
+
+.ticks i.on {
+  background: var(--tick);
+}
+
+.ticks--accent i.on {
+  background: var(--accent);
+}
+
+.ticks--danger i.on {
+  background: var(--signal);
+}

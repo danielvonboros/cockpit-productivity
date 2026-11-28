@@ -1,12 +1,12 @@
-import type { ThemeSetting } from '../themes';
+import type { ThemeSetting } from '../theme/themes';
 
 export type Id = string;
-/** Local calendar day, YYYY-MM-DD */
+// Kalendertag in Ortszeit, YYYY-MM-DD
 export type LocalDate = string;
-/** ISO 8601 */
+// ISO 8601
 export type Timestamp = string;
 
-// ── Tasks ──────────────────────────────────────────
+// ── Aufgaben ───────────────────────────────────────
 
 export type TaskList = 'today' | 'later';
 
@@ -22,24 +22,24 @@ export interface Task {
   list: TaskList;
   done: boolean;
   doneAt?: Timestamp;
-  /** Small next actions, so a big task never has to be started as a whole */
+  // Kleine nächste Schritte, damit eine große Aufgabe nie als Ganzes begonnen werden muss
   steps: Step[];
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
 
-// ── Notes & bookmarks ──────────────────────────────
+// ── Notizen und Lesezeichen ────────────────────────
 
 export interface Note {
   id: Id;
-  /** First line doubles as the title */
+  // Die erste Zeile ist zugleich der Titel
   body: string;
   pinned: boolean;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
 
-/** Cell on the hexagon grid, axial coordinates */
+// Feld im Wabenraster, axiale Koordinaten
 export interface Hex {
   q: number;
   r: number;
@@ -53,7 +53,7 @@ export interface BookmarkLink {
   pos: Hex;
 }
 
-/** Like an iPhone folder: holds links on its own hexagon grid, never other folders */
+// Wie ein Ordner auf dem iPhone: eigenes Wabenraster, enthält nie weitere Ordner
 export interface BookmarkFolder {
   kind: 'folder';
   id: Id;
@@ -73,7 +73,7 @@ export interface PomodoroSettings {
   focusMin: number;
   shortMin: number;
   longMin: number;
-  /** A long break follows every n-th focus session */
+  // Nach jeder n-ten Fokus-Runde folgt eine lange Pause
   longEvery: number;
   autoStartBreaks: boolean;
   sound: boolean;
@@ -83,13 +83,13 @@ export interface PomodoroSettings {
 export interface PomodoroState {
   mode: PomodoroMode;
   status: PomodoroStatus;
-  /** Epoch ms; only set while running, so every tab computes the same remaining time */
+  // Zeitpunkt in ms; nur gesetzt, solange der Timer läuft, damit jeder Tab dieselbe Restzeit berechnet
   endsAt?: number;
-  /** Remaining time while idle or paused */
+  // Restzeit, solange der Timer wartet oder pausiert
   remainingMs: number;
-  /** Planned length of the current phase, including ± adjustments */
+  // Geplante Länge der Phase, inklusive Anpassungen über + und −
   sessionMs: number;
-  /** Focus sessions finished in the current cycle */
+  // Abgeschlossene Fokus-Runden im aktuellen Zyklus
   cycleDone: number;
 }
 
@@ -99,11 +99,11 @@ export interface DayStats {
   sessions: number;
 }
 
-// ── Layout & settings ──────────────────────────────
+// ── Layout und Einstellungen ───────────────────────
 
 export type TileId = 'clock' | 'pomodoro' | 'tasks' | 'notes' | 'bookmarks';
 
-/** Grid fields a tile covers: 1 = 1×1, 2 = 2×1, 4 = 2×2, 8 = 4×2 (columns capped by screen width) */
+// Felder, die eine Kachel belegt: 1 = 1×1, 2 = 2×1, 4 = 2×2, 8 = 4×2 (Spalten begrenzt durch die Bildschirmbreite)
 export type TileSize = 1 | 2 | 4 | 8;
 
 export interface TileConfig {
@@ -116,7 +116,7 @@ export interface Settings {
   theme: ThemeSetting;
   name: string;
   showSeconds: boolean;
-  /** Shows only clock, focus and pomodoro */
+  // Zeigt nur Uhr, Fokus und Pomodoro
   focusMode: boolean;
   layout: TileConfig[];
   pomodoro: PomodoroSettings;
@@ -126,7 +126,7 @@ export interface AppData {
   version: 1;
   tasks: Task[];
   notes: Note[];
-  /** Top level of the bookmark space; every node has its own cell */
+  // Oberste Ebene des Lesezeichen-Raums; jeder Eintrag hat ein eigenes Feld
   bookmarks: BookmarkNode[];
   focusTaskId?: Id;
   pomodoro: PomodoroState;

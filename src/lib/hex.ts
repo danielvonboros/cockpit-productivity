@@ -1,9 +1,7 @@
 import type { Hex } from '../types/models';
 
-/**
- * Pointy-top hexagon grid in axial coordinates (q, r).
- * See https://www.redblobgames.com/grids/hexagons/ for the maths.
- */
+// Wabenraster mit Spitze nach oben in axialen Koordinaten (q, r).
+// Die Mathematik dahinter: https://www.redblobgames.com/grids/hexagons/
 export const HEX_RADIUS = 56;
 export const HEX_WIDTH = Math.sqrt(3) * HEX_RADIUS;
 export const HEX_HEIGHT = 2 * HEX_RADIUS;
@@ -26,7 +24,7 @@ export function hexDistance(a: Hex, b: Hex): number {
   return (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
 }
 
-/** Centre of a cell in px, relative to the centre of cell (0, 0) */
+// Mittelpunkt eines Feldes in px, relativ zum Mittelpunkt von Feld (0, 0)
 export function hexToPoint({ q, r }: Hex, radius = HEX_RADIUS) {
   return { x: radius * Math.sqrt(3) * (q + r / 2), y: radius * 1.5 * r };
 }
@@ -34,7 +32,7 @@ export function hexToPoint({ q, r }: Hex, radius = HEX_RADIUS) {
 export function pointToHex(x: number, y: number, radius = HEX_RADIUS): Hex {
   const q = ((Math.sqrt(3) / 3) * x - y / 3) / radius;
   const r = ((2 / 3) * y) / radius;
-  // Round in cube coordinates so the nearest cell wins
+  // In Würfel-Koordinaten runden, damit das nächstgelegene Feld gewinnt
   const s = -q - r;
   let rq = Math.round(q);
   let rr = Math.round(r);
@@ -47,7 +45,7 @@ export function pointToHex(x: number, y: number, radius = HEX_RADIUS): Hex {
   return { q: rq + 0, r: rr + 0 };
 }
 
-/** Cells from the centre outwards, ring by ring */
+// Felder von der Mitte nach außen, Ring für Ring
 export function* spiral(center: Hex = { q: 0, r: 0 }): Generator<Hex> {
   yield center;
   for (let radius = 1; ; radius += 1) {
@@ -61,13 +59,13 @@ export function* spiral(center: Hex = { q: 0, r: 0 }): Generator<Hex> {
   }
 }
 
-/** Nearest free cell to `near` (default: the centre) */
+// Nächstes freies Feld zu `near` (ohne Angabe: zur Mitte)
 export function firstFree(occupied: Set<string>, near?: Hex): Hex {
   for (const cell of spiral(near)) if (!occupied.has(hexKey(cell))) return cell;
   throw new Error('unreachable');
 }
 
-/** Free cells within `rings` steps of any occupied cell – the visible raster around a cluster */
+// Freie Felder im Abstand von höchstens `rings` um belegte Felder: das sichtbare Raster um die Lesezeichen
 export function cellsAround(cells: Hex[], rings: number): Hex[] {
   if (cells.length === 0) {
     const empty: Hex[] = [];
@@ -91,14 +89,14 @@ export function cellsAround(cells: Hex[], rings: number): Hex[] {
   return [...result.values()];
 }
 
-/** SVG path of a pointy-top hexagon with softly rounded corners */
+// SVG-Pfad eines Sechsecks mit leicht abgerundeten Ecken
 export function roundedHexPath(cx: number, cy: number, radius: number, corner: number): string {
   const corners = [0, 1, 2, 3, 4, 5].map((index) => {
     const angle = (Math.PI / 180) * (60 * index - 90);
     return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   });
   const along = (from: number[], to: number[], t: number) => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t];
-  // A regular hexagon's side equals its radius
+  // Bei einem regelmäßigen Sechseck ist die Seite so lang wie der Radius
   const t = corner / radius;
   const f = (value: number) => value.toFixed(2);
   return (

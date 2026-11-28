@@ -1,0 +1,110 @@
+.tile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--highlight), var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(var(--blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.2);
+  container-type: inline-size;
+}
+
+.tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.tile__meta {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.tile__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tile__size {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.tile:hover .tile__size,
+.tile__size:focus-visible {
+  opacity: 1;
+}
+
+.tile__size:hover {
+  background: var(--surface-2);
+}
+
+.tile__size:hover .size-glyph rect.on {
+  fill: var(--text);
+}
+
+.tile__grip {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.tile__grip .ic {
+  stroke-width: 2.6;
+}
+
+.tile:hover .tile__grip {
+  opacity: 1;
+}
+
+.tile__grip:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+@media (hover: none) {
+  .tile__grip {
+    display: none;
+  }
+
+  .tile__size {
+    opacity: 1;
+  }
+}
+
+.tile__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.tile--failed {
+  align-items: flex-start;
+}
+
+@media (max-width: 520px) {
+  .tile {
+    padding: 16px;
+  }
+}

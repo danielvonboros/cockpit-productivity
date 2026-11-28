@@ -1,0 +1,7 @@
+.size-glyph rect {
+  fill: var(--tick-off);
+}
+
+.size-glyph rect.on {
+  fill: var(--text-muted);
+}

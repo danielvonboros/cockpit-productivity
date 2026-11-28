@@ -1,11 +1,5 @@
 import type { PomodoroMode, PomodoroSettings, PomodoroState } from '../types/models';
 
-export const MODE_LABELS: Record<PomodoroMode, string> = {
-  focus: 'Fokus',
-  short: 'Pause',
-  long: 'Lange Pause',
-};
-
 export const MIN_PHASE_MIN = 1;
 export const MAX_PHASE_MIN = 120;
 
@@ -24,7 +18,7 @@ export function idlePhase(mode: PomodoroMode, settings: PomodoroSettings, cycleD
   return { mode, status: 'idle', remainingMs: length, sessionMs: length, cycleDone };
 }
 
-/** Focus → short break, every n-th focus → long break, any break → focus */
+// Fokus → kurze Pause, jede n-te Fokus-Runde → lange Pause, jede Pause → Fokus
 export function nextPhase(state: PomodoroState, settings: PomodoroSettings): { mode: PomodoroMode; cycleDone: number } {
   if (state.mode === 'focus') {
     const cycleDone = state.cycleDone + 1;

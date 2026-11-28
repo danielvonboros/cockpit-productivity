@@ -1,0 +1,47 @@
+.bm-preview {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  /* Die Größe kommt von der Kachel, nie von den Waben darin */
+  contain: size;
+  cursor: zoom-in;
+  transition: background 0.15s;
+}
+
+.bm-preview .hex-board {
+  cursor: default;
+}
+
+.bm-preview__hint {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.bm-preview:hover .bm-preview__hint,
+.bm-preview.is-drop .bm-preview__hint {
+  opacity: 1;
+}
+
+.bm-preview.is-drop {
+  background-color: var(--accent-soft);
+  outline: 2px dashed var(--accent);
+  outline-offset: -6px;
+}
+
+.bm-preview.is-drop .bm-preview__hint {
+  color: var(--accent);
+}

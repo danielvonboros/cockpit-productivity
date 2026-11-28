@@ -1,0 +1,132 @@
+.note-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.note-card:hover {
+  background: var(--surface-3);
+}
+
+.note-card__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.note-card__title .ic {
+  color: var(--accent);
+}
+
+.note-card__title span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note-card__stamp {
+  align-self: center;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.note-card__snippet {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Breite Kachel: Notizen als Karten-Raster */
+@container (min-width: 640px) {
+  .tile--notes .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    align-content: start;
+  }
+
+  .tile--notes .list > li:not(.empty) {
+    min-width: 0;
+  }
+
+  .tile--notes .list > .empty {
+    grid-column: 1 / -1;
+  }
+
+  .tile--notes .note-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    min-height: 120px;
+  }
+
+  .tile--notes .note-card__title {
+    align-items: flex-start;
+  }
+
+  .tile--notes .note-card__title span {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .tile--notes .note-card__stamp {
+    grid-row: 3;
+    align-self: end;
+  }
+
+  .tile--notes .note-card__snippet {
+    -webkit-line-clamp: 5;
+  }
+}
+
+.note-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.note-editor__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-editor__stamp {
+  flex: 1;
+  font-size: 11px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.note-editor__text {
+  flex: 1;
+  min-height: 320px;
+  padding: 16px;
+  resize: none;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.note-editor__text:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}

@@ -2,7 +2,7 @@ import type { TileSize } from '../types/models';
 
 export const TILE_SIZES: TileSize[] = [1, 2, 4, 8];
 
-/** Columns × rows per size; the grid caps columns at what the screen has */
+// Spalten × Reihen pro Größe; das Raster begrenzt die Spalten auf das, was der Bildschirm hergibt
 export const TILE_SHAPES: Record<TileSize, { cols: 1 | 2 | 4; rows: 1 | 2 }> = {
   1: { cols: 1, rows: 1 },
   2: { cols: 2, rows: 1 },
@@ -16,8 +16,4 @@ export function isTileSize(value: unknown): value is TileSize {
 
 export function nextTileSize(size: TileSize): TileSize {
   return TILE_SIZES[(TILE_SIZES.indexOf(size) + 1) % TILE_SIZES.length];
-}
-
-export function fieldLabel(size: TileSize): string {
-  return `${size} ${size === 1 ? 'Feld' : 'Felder'}`;
 }

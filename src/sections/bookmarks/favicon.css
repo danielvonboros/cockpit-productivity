@@ -1,0 +1,50 @@
+.fav {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+
+.fav--md {
+  width: 34px;
+  height: 34px;
+}
+
+.fav--md img {
+  width: 20px;
+  height: 20px;
+}
+
+.fav--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.fav--sm img {
+  width: 11px;
+  height: 11px;
+}
+
+.fav img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+}
+
+.fav.is-ok img {
+  opacity: 1;
+}
+
+.fav__letter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.fav--sm .fav__letter {
+  font-size: 8px;
+}

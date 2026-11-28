@@ -10,6 +10,7 @@ React, TypeScript und Vite – derselbe Stack wie die To-do-App.
 yarn
 yarn dev        # http://localhost:5173
 yarn build      # fertige Version in dist/
+yarn lint       # Code prüfen
 ```
 
 ## Als neuen Tab einrichten
@@ -67,30 +68,92 @@ Alles liegt im `localStorage` des jeweiligen Browsers (Schlüssel `cockpit:data`
 `yarn dev` haben getrennte Speicher. Umziehen und sichern: Einstellungen › Daten › Exportieren / Importieren.
 
 `src/data/store.ts` ist die einzige Stelle, die speichert. Für Login und Sync wird später nur dieses
-Modul gegen einen API-Client getauscht; die Kacheln nutzen ausschließlich `useAppData()` und die Actions.
-Jede Änderung baut auf dem zuletzt gespeicherten Stand auf, andere Tabs ziehen per `storage`-Event nach.
+Modul gegen einen API-Client getauscht; die Oberfläche nutzt ausschließlich `useAppData()` und die
+Actions in `src/data/*Actions.ts`. Jede Änderung baut auf dem zuletzt gespeicherten Stand auf, andere
+Tabs ziehen per `storage`-Event nach.
 
 ## Themes
 
 Mitgeliefert: **Orbit** (Standard, nach der Vorlage), **Eclipse**, **Paper** und **Automatisch**
-(folgt dem System). Ein Theme ist nur ein Satz CSS-Variablen; Komponenten lesen ausschließlich diese.
+(folgt dem System). Ein Theme ist nur ein Satz CSS-Variablen; Bausteine lesen ausschließlich diese.
 
 Neues Theme:
 
-1. In `src/themes/themes.css` einen Block `:root[data-theme='mein-theme'] { … }` anlegen
+1. In `src/theme/themes.css` einen Block `:root[data-theme='mein-theme'] { … }` anlegen
    (am einfachsten einen bestehenden kopieren)
-2. In `src/themes/index.ts` einen Eintrag in `THEMES` ergänzen (Name, Beschreibung, Farbfelder)
+2. In `src/theme/themes.ts` einen Eintrag in `THEMES` ergänzen (Id, hell oder dunkel, Farbfelder)
+3. In `src/content/settings.ts` unter `themes` Name und Beschreibung eintragen
 
 Neben Farben lassen sich pro Theme auch Schrift (`--font`), Radien, Unschärfe und Hintergrund ändern.
 
+## Konventionen
+
+- Eine Code-Datei hat höchstens 300 Zeilen und genau eine Aufgabe.
+- Datei-, Ordner- und Bezeichnernamen sind englisch; Kommentare, sichtbare Texte und diese README deutsch.
+- Kommentare nur für das „Warum“, das der Code nicht zeigt, höchstens ein, zwei Zeilen.
+- Sichtbare Texte stehen nie in Komponenten, sondern in `src/content`, eine Datei pro Bereich.
+- Farben, Radien, Schriften und die Grundstile für Knöpfe, Felder und Listen stehen in `src/theme`.
+  Bausteine nutzen sie über CSS-Variablen und Klassen wie `btn`, `icon-btn`, `field`, `card`.
+- Wiederverwendbare Bausteine liegen in `src/components`, ein Ordner pro Baustein, mit ihrer Stildatei daneben.
+- Eine Section ist eine Kachel (oder die Einstellungen). Bausteine, die nur eine Section braucht, liegen
+  in deren Ordner. Sobald eine zweite Stelle sie braucht, ziehen sie nach `src/components`.
+
 ## Struktur
 
-| Bereich | Datei |
-| --- | --- |
-| Raster, Drag & Drop, Fokusmodus | `src/App.tsx` |
-| Kacheln | `src/tiles/*Tile.tsx` |
-| Timer-Ende über alle Tabs | `src/tiles/PomodoroEngine.tsx` |
-| Speicher und Actions | `src/data/store.ts` |
-| Startdaten und Standard-Layout | `src/data/seed.ts` |
-| Einstellungen | `src/settings/SettingsDrawer.tsx` |
-| Themes | `src/themes/` |
+```
+src/
+  main.tsx        Einstieg: lädt Schrift und Grundstile, startet die App
+  App.tsx         setzt das Theme, zeigt die Seite und lässt den Timer mitlaufen
+  pages/          Dashboard: Kopfzeile, Raster aus Kacheln, Einstellungen; welche Section zu welcher Kachel gehört
+  sections/       eine Kachel pro Ordner (clock, pomodoro, tasks, notes, bookmarks) und settings
+  components/     wiederverwendbare Bausteine, ein Ordner pro Baustein
+  content/        alle deutschen Texte, eine Datei pro Bereich
+  data/           Speicher (`store.ts`), Actions pro Bereich, Startdaten, Backup
+  hooks/          gemeinsame React-Hooks: Uhrzeit, Theme, Toast, Rasterplatz einer Kachel
+  lib/            Hilfsfunktionen ohne Oberfläche: Datum, Wabenraster, Links, Pomodoro-Regeln, Ton, Kachelgrößen
+  theme/          Themes (Farben als CSS-Variablen) und Grundstile; `index.css` legt die Reihenfolge fest
+  types/          Datenmodell (`models.ts`)
+public/           Favicon und `manifest.json` der Browser-Erweiterung
+```
+
+Wiederverwendbare Bausteine in `src/components`:
+
+| Baustein | Aufgabe |
+| -------- | ------- |
+| `Icon` | Zeigt ein Icon nach Namen; die Pfade stehen in `iconPaths.ts` |
+| `Logo` | Das Cockpit-Zeichen in der Kopfzeile |
+| `Topbar` | Kopfzeile mit Fokusmodus und Einstellungen |
+| `Tile` | Rahmen jeder Kachel: Titel, Aktionen, Größen-Knopf und Griff |
+| `TileSlot` | Platz im Raster: Größe der Kachel, Ziehen und Ablegen |
+| `TileBoundary` | Fängt Fehler einer Kachel ab, damit der Rest sichtbar bleibt |
+| `Segmented` | Umschalter mit mehreren Reitern, optional mit Anzahl |
+| `TickMeter` | Balkenanzeige, z. B. für Schritte oder Runden |
+| `SizeGlyph` | Winziges Bild der Felder, die eine Kachelgröße belegt |
+| `SizePicker` | Auswahl der Kachelgröße (1, 2, 4, 8 Felder) |
+| `ToastProvider` | Kurze Meldungen am unteren Rand, auf Wunsch mit „Rückgängig“ |
+
+Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
+
+| Section | Bausteine |
+| ------- | --------- |
+| `sections/clock` | `ClockTile`; `FocusCard` wählt zwischen `FocusPrompt` (Fokus festlegen) und `ActiveFocus` (aktueller Fokus); `StatCard`: Kennzahl mit Icon |
+| `sections/pomodoro` | `PomodoroTile`; `Ruler`: Skala mit Restzeit; `ControlPad`: runde Steuerung; `PomodoroEngine`: beendet Phasen über alle Tabs hinweg; `TabTitle`: Restzeit im Tab-Titel |
+| `sections/tasks` | `TasksTile`; `TaskItem`: eine Aufgabe; `TaskDetail`: Titel und Schritte; `AddTaskForm` |
+| `sections/notes` | `NotesTile`; `NoteEditor`: speichert beim Tippen; `noteText`: Titel und Auszug einer Notiz |
+| `sections/bookmarks` | `BookmarksTile`: Vorschau; `BookmarkSpace`: Raum zum Anordnen; `FolderView`: geöffneter Ordner; `BookmarkSheet`: Dialog zum Anlegen und Bearbeiten; `HexBoard` mit `LinkHex`, `FolderHex`, `HexShape`, `HexBadges`, `hexLayout` und `useHexDrag`; `Favicon`; `useUrlDrop`: Links von außen; `useElementSize` |
+| `sections/settings` | `SettingsDrawer` mit `ThemeSettings`, `PersonalSettings`, `TileSettings`, `PomodoroSettings`, `DataSettings`; dazu `SwitchRow` und `NumberRow` |
+
+## Changelog
+
+Die Version steht in `package.json` und `public/manifest.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.1.1** (2026-11-28)
+- Struktur nach dem Vorbild der Pixelgesellen-Website: `components/`, `sections/`, `pages/`, `content/`, `theme/`.
+- Keine Datei über 300 Zeilen: die Stildatei (2.478 Zeilen) ist in eine Datei pro Baustein aufgeteilt, der
+  Speicher in Kern und Actions pro Bereich, das Wabenraster und die Einstellungen in kleine Bausteine.
+- Alle sichtbaren Texte stehen in `src/content`, Kommentare sind deutsch.
+- An der Oberfläche ändert sich nichts.
+
+**0.1.0**
+- Erste Version: Uhr mit Tagesfokus, Pomodoro, Aufgaben, Notizen, Lesezeichen als Wabenraster mit Ordnern,
+  Kachelgrößen, Themes, Browser-Erweiterung für den neuen Tab.

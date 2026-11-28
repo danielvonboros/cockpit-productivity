@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { applyTheme, resolveTheme, type ThemeId, type ThemeSetting } from '../themes';
+import { applyTheme, resolveTheme, type ThemeId, type ThemeSetting } from '../theme/themes';
 import { useMediaQuery } from './useMediaQuery';
 
-/** Applies the chosen theme to <html> and follows the system when set to 'auto' */
+// Setzt das gewählte Theme auf <html> und folgt bei 'auto' dem System
 export function useTheme(setting: ThemeSetting): ThemeId {
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
   const theme = resolveTheme(setting, prefersDark);

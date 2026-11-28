@@ -1,0 +1,45 @@
+.card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal-glow);
+}
+
+.signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.signal--idle .dot {
+  background: var(--text-faint);
+  box-shadow: none;
+}
+
+.signal--paused .dot {
+  background: var(--warn);
+  box-shadow: none;
+}
+
+.signal.is-live .dot {
+  animation: pulse 1.6s ease-in-out infinite;
+}

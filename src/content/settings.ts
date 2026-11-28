@@ -1,0 +1,57 @@
+import type { ThemeSetting } from '../theme/themes';
+
+// Texte der Einstellungen
+export const settingsContent = {
+  label: 'Einstellungen',
+  design: 'Design',
+  themes: {
+    orbit: { label: 'Orbit', description: 'Dunkles Glas, kühles Cyan, rote Signale' },
+    eclipse: { label: 'Eclipse', description: 'Fast schwarz mit warmem Bernstein' },
+    paper: { label: 'Paper', description: 'Hell, ruhig, viel Luft' },
+    auto: { label: 'Automatisch', description: 'Folgt dem System: Orbit oder Paper' },
+  } satisfies Record<ThemeSetting, { label: string; description: string }>,
+  personal: {
+    heading: 'Persönlich',
+    name: 'Name für die Begrüßung',
+    namePlaceholder: 'optional',
+    showSeconds: 'Sekunden anzeigen',
+    focusMode: 'Fokusmodus',
+    focusModeHint: 'Zeigt nur Uhr, Fokus und Pomodoro.',
+  },
+  tiles: {
+    heading: 'Kacheln',
+    hint: 'Reihenfolge per Pfeil oder direkt am Griff einer Kachel ziehen. Die Größe zählt Felder: 1, 2 nebeneinander, 4 als Quadrat, 8 so breit wie möglich und zwei hoch. Auch über das Feld-Symbol oben in jeder Kachel.',
+    show: (tile: string) => `${tile} anzeigen`,
+    size: (tile: string) => `Größe ${tile}`,
+    moveUp: (tile: string) => `${tile} nach vorne`,
+    moveDown: (tile: string) => `${tile} nach hinten`,
+  },
+  pomodoro: {
+    heading: 'Pomodoro',
+    focus: 'Fokus',
+    shortBreak: 'Kurze Pause',
+    longBreak: 'Lange Pause',
+    longEvery: 'Lange Pause nach',
+    minutes: 'min',
+    rounds: 'Runden',
+    autoStartBreaks: 'Pausen automatisch starten',
+    sound: 'Ton am Ende',
+    soundTest: 'Anhören',
+    notify: 'Systembenachrichtigung',
+    notifyHint: 'Meldet sich auch, wenn der Tab im Hintergrund ist.',
+    notifyBlocked: 'Der Browser hat Benachrichtigungen blockiert.',
+  },
+  data: {
+    heading: 'Daten',
+    hint: 'Alles bleibt lokal in diesem Browser. Ein Backup bringt deine Daten in einen anderen Browser oder später in die Version mit Login.',
+    export: 'Exportieren',
+    import: 'Importieren',
+    imported: 'Backup geladen',
+    importFailed: 'Import fehlgeschlagen',
+    clear: 'Alles leeren',
+    clearConfirm: 'Alle Aufgaben, Notizen und Lesezeichen löschen? Design und Layout bleiben.',
+    cleared: 'Alles geleert. Frischer Start.',
+    loadExamples: 'Beispiele laden',
+    loadExamplesConfirm: 'Beispieldaten laden? Deine aktuellen Einträge werden ersetzt.',
+  },
+};

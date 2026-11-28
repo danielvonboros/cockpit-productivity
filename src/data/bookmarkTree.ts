@@ -1,10 +1,9 @@
 import type { BookmarkFolder, BookmarkLink, BookmarkNode, Hex, Id } from '../types/models';
+import { dataContent } from '../content/data';
 import { firstFree, hexEquals, hexKey } from '../lib/hex';
 
-/**
- * Pure operations on the bookmark space. Every node owns one hexagon cell in
- * its container (the top level or a folder); no two nodes share a cell.
- */
+// Reine Funktionen für den Lesezeichen-Raum. Jeder Eintrag belegt genau ein Feld in seinem Behälter
+// (oberste Ebene oder Ordner); zwei Einträge teilen sich nie ein Feld.
 
 type Placed = { id: Id; pos: Hex };
 
@@ -13,7 +12,7 @@ const freeCell = (items: Placed[], near?: Hex) => firstFree(new Set(items.map((i
 const mapFolder = (nodes: BookmarkNode[], folderId: Id, change: (folder: BookmarkFolder) => BookmarkFolder) =>
   nodes.map((node) => (node.kind === 'folder' && node.id === folderId ? change(node) : node));
 
-/** Folders disappear once their last bookmark is gone */
+// Ordner verschwinden, sobald ihr letztes Lesezeichen weg ist
 const pruneFolders = (nodes: BookmarkNode[]) => nodes.filter((node) => node.kind === 'link' || node.items.length > 0);
 
 export function findFolder(nodes: BookmarkNode[], folderId: Id | undefined): BookmarkFolder | undefined {
@@ -25,7 +24,7 @@ export function countLinks(nodes: BookmarkNode[]): number {
   return nodes.reduce((sum, node) => sum + (node.kind === 'link' ? 1 : node.items.length), 0);
 }
 
-/** Puts a link at `at` (or the nearest free cell); dropped onto a folder it goes inside */
+// Legt einen Link auf `at` (oder das nächste freie Feld); auf einem Ordner abgelegt landet er darin
 export function placeLink(nodes: BookmarkNode[], link: BookmarkLink, { folderId, at }: { folderId?: Id; at?: Hex }): BookmarkNode[] {
   const target = findFolder(nodes, folderId) ?? findFolder(nodes, at && nodes.find((node) => hexEquals(node.pos, at))?.id);
   if (target) {
@@ -35,7 +34,7 @@ export function placeLink(nodes: BookmarkNode[], link: BookmarkLink, { folderId,
   return [...nodes, { ...link, pos: freeCell(nodes, at) }];
 }
 
-/** Moves within one container; an occupied target swaps places */
+// Verschiebt innerhalb eines Behälters; ist das Ziel belegt, tauschen beide die Plätze
 function moveWithin<T extends Placed>(items: T[], id: Id, target: Hex): T[] {
   const dragged = items.find((item) => item.id === id);
   if (!dragged) return items;
@@ -49,7 +48,7 @@ function moveWithin<T extends Placed>(items: T[], id: Id, target: Hex): T[] {
 
 export type DropOutcome = 'move' | 'swap' | 'folder' | 'into';
 
-/** What letting go of `id` over `target` would do – used for the live hint while dragging */
+// Was das Loslassen von `id` über `target` bewirken würde; für den Hinweis während des Ziehens
 export function dropOutcome(items: BookmarkNode[], id: Id, target: Hex, canCreateFolders: boolean): DropOutcome {
   const dragged = items.find((node) => node.id === id);
   const hit = items.find((node) => node.id !== id && hexEquals(node.pos, target));
@@ -58,10 +57,8 @@ export function dropOutcome(items: BookmarkNode[], id: Id, target: Hex, canCreat
   return 'swap';
 }
 
-/**
- * Drops a node on a cell of its own container. On the top level a link on a
- * link becomes a new folder, a link on a folder goes inside; otherwise the two swap.
- */
+// Legt einen Eintrag auf ein Feld seines Behälters. Auf der obersten Ebene wird aus Link auf Link
+// ein neuer Ordner, Link auf Ordner landet darin; sonst tauschen beide die Plätze.
 export function dropNode(
   nodes: BookmarkNode[],
   id: Id,
@@ -81,7 +78,7 @@ export function dropNode(
     const folder: BookmarkFolder = {
       kind: 'folder',
       id: newId(),
-      name: 'Ordner',
+      name: dataContent.defaultFolderName,
       pos: hit.pos,
       items: [
         { ...hit, pos: { q: 0, r: 0 } },
@@ -99,7 +96,7 @@ export function dropNode(
   return { nodes: moveWithin(nodes, id, target) };
 }
 
-/** Takes a link out of its folder and puts it next to the folder (or in its place, if it was the last one) */
+// Nimmt einen Link aus seinem Ordner und legt ihn daneben (oder an dessen Stelle, wenn es der letzte war)
 export function moveOutOfFolder(nodes: BookmarkNode[], folderId: Id, linkId: Id): BookmarkNode[] {
   const folder = findFolder(nodes, folderId);
   const link = folder?.items.find((item) => item.id === linkId);
@@ -118,7 +115,7 @@ export function removeLink(nodes: BookmarkNode[], linkId: Id): BookmarkNode[] {
   );
 }
 
-/** Removes the folder but keeps its bookmarks, placed around where it was */
+// Entfernt den Ordner, behält aber seine Lesezeichen und legt sie rund um seinen Platz
 export function dissolveFolder(nodes: BookmarkNode[], folderId: Id): BookmarkNode[] {
   const folder = findFolder(nodes, folderId);
   if (!folder) return nodes;
@@ -137,7 +134,7 @@ export function renameFolder(nodes: BookmarkNode[], folderId: Id, name: string):
   return mapFolder(nodes, folderId, (folder) => ({ ...folder, name }));
 }
 
-// ── Older saves ────────────────────────────────────
+// ── Ältere Speicherstände ──────────────────────────
 
 interface LegacyGroup {
   id: Id;
@@ -145,7 +142,7 @@ interface LegacyGroup {
   items: { id: Id; title: string; url: string }[];
 }
 
-/** Before folders there were named groups: one group becomes loose links, several become folders */
+// Vor den Ordnern gab es benannte Gruppen: eine Gruppe wird zu losen Links, mehrere werden zu Ordnern
 function migrateGroups(groups: LegacyGroup[]): BookmarkNode[] {
   const filled = groups.filter((group) => group.items.length > 0);
   const toLinks = (items: LegacyGroup['items']) =>

@@ -1,8 +1,10 @@
-import type { AppData, PomodoroSettings, Settings, TileConfig } from '../types/models';
-import { DEFAULT_THEME } from '../themes';
+import type { AppData, BookmarkLink, PomodoroSettings, Settings, Task, TileConfig } from '../types/models';
+import { starterContent } from '../content/starter';
 import { idlePhase } from '../lib/pomodoro';
+import { DEFAULT_THEME } from '../theme/themes';
+import { newId } from './helpers';
 
-/** Order chosen so the 2×2 bookmarks sit next to tasks and notes without gaps on three columns */
+// Reihenfolge so gewählt, dass die 2×2 großen Lesezeichen bei drei Spalten ohne Lücke neben Aufgaben und Notizen stehen
 export const DEFAULT_LAYOUT: TileConfig[] = [
   { id: 'clock', visible: true, size: 2 },
   { id: 'pomodoro', visible: true, size: 1 },
@@ -45,52 +47,38 @@ export function emptyData(): AppData {
   };
 }
 
-const WELCOME_NOTE = `Willkommen im Cockpit
-
-Kurz erklärt:
-• Aufgaben: Klick auf den Titel öffnet kleine Schritte. ◎ macht eine Aufgabe zum Fokus.
-• Pomodoro: Die Mitte startet und pausiert, + und − ändern die Zeit, ↺ setzt zurück, ⏭ springt zur nächsten Phase.
-• Lesezeichen: Klick ins Feld öffnet den Lesezeichen-Raum. Dort per Ziehen anordnen, ein Lesezeichen auf ein anderes ziehen ergibt einen Ordner. Neue Seiten: Adresse hineinziehen oder einfügen.
-• Kacheln lassen sich am Griff oben rechts verschieben. Größe, Sichtbarkeit und Design unter Einstellungen.
-• Fokusmodus (oben rechts) blendet alles außer Uhr, Fokus und Timer aus.
-• Alles bleibt lokal in diesem Browser. Sicherung: Einstellungen › Daten › Exportieren.`;
-
-/** First start: a few entries that explain the dashboard by using it */
+// Erster Start: ein paar Einträge aus `content/starter.ts`
 export function starterData(now: Date): AppData {
   const data = emptyData();
   const stamp = now.toISOString();
-  const id = () => crypto.randomUUID();
+  const { tasks, bookmarks, welcomeNote } = starterContent;
 
-  data.tasks = [
-    {
-      id: id(),
-      title: 'Cockpit als neuen Tab einrichten',
-      list: 'today',
-      done: false,
-      steps: [
-        { id: id(), title: 'yarn build ausführen', done: false },
-        { id: id(), title: 'chrome://extensions öffnen, Entwicklermodus an', done: false },
-        { id: id(), title: '„Entpackte Erweiterung laden“ → Ordner dist', done: false },
-      ],
-      createdAt: stamp,
-      updatedAt: stamp,
-    },
-    { id: id(), title: 'Eine Sache als Fokus wählen', list: 'today', done: false, steps: [], createdAt: stamp, updatedAt: stamp },
-    { id: id(), title: 'Eigene Lesezeichen anlegen', list: 'later', done: false, steps: [], createdAt: stamp, updatedAt: stamp },
-  ];
-  data.notes = [{ id: id(), body: WELCOME_NOTE, pinned: true, createdAt: stamp, updatedAt: stamp }];
+  const task = (title: string, list: Task['list'], steps: string[] = []): Task => ({
+    id: newId(),
+    title,
+    list,
+    done: false,
+    steps: steps.map((step) => ({ id: newId(), title: step, done: false })),
+    createdAt: stamp,
+    updatedAt: stamp,
+  });
+  const link = (entry: { title: string; url: string }, q: number, r: number): BookmarkLink => ({
+    kind: 'link',
+    id: newId(),
+    ...entry,
+    pos: { q, r },
+  });
+
+  data.tasks = [task(tasks.setup.title, 'today', tasks.setup.steps), task(tasks.focus, 'today'), task(tasks.bookmarks, 'later')];
+  data.notes = [{ id: newId(), body: welcomeNote, pinned: true, createdAt: stamp, updatedAt: stamp }];
   data.bookmarks = [
-    { kind: 'link', id: id(), title: 'Claude', url: 'https://claude.ai', pos: { q: 0, r: 0 } },
-    { kind: 'link', id: id(), title: 'Figma', url: 'https://www.figma.com', pos: { q: 1, r: 0 } },
+    ...bookmarks.links.map((entry, index) => link(entry, index, 0)),
     {
       kind: 'folder',
-      id: id(),
-      name: 'Entwicklung',
+      id: newId(),
+      name: bookmarks.folder.name,
       pos: { q: 0, r: 1 },
-      items: [
-        { kind: 'link', id: id(), title: 'GitHub', url: 'https://github.com', pos: { q: 0, r: 0 } },
-        { kind: 'link', id: id(), title: 'Vercel', url: 'https://vercel.com', pos: { q: 1, r: 0 } },
-      ],
+      items: bookmarks.folder.links.map((entry, index) => link(entry, index, 0)),
     },
   ];
   return data;

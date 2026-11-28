@@ -1,0 +1,40 @@
+.size-picker {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.size-picker__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-picker__item:hover {
+  color: var(--text);
+}
+
+.size-picker__item[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.size-picker__item[aria-pressed='true'] .size-glyph rect.on {
+  fill: var(--accent);
+}
+
+/* Auf dem Handy ist wenig Platz: die Auswahl zeigt nur die Zahlen */
+@media (max-width: 520px) {
+  .size-picker .size-glyph {
+    display: none;
+  }
+}

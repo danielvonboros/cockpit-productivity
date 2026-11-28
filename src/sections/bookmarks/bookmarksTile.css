@@ -23,8 +23,8 @@
   bottom: 2px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.14em * var(--tracking));
+  text-transform: var(--caps);
   color: var(--text-faint);
   opacity: 0;
   pointer-events: none;

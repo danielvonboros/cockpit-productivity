@@ -12,7 +12,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 8px 8px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background: var(--surface-solid);
   box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6);
@@ -32,7 +32,7 @@
 
 .toast__action {
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   color: var(--accent);
   font-weight: 600;
 }

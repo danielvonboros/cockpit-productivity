@@ -1,7 +1,7 @@
 /* Jedes Theme setzt dieselben Variablen; Bausteine lesen nur diese.
    Neues Theme: Block kopieren, Werte ändern, in themes.ts und content/settings.ts eintragen. */
 
-/* Orbit – dunkles Glas, kühles Cyan, rote Signale (Standard) */
+/* Orbit – dunkles Glas, kühles Cyan, rote Signale. Dieser Block setzt auch die Werte, die andere Themes erben. */
 :root,
 :root[data-theme='orbit'] {
   color-scheme: dark;
@@ -43,6 +43,36 @@
   --blur: 18px;
   --shadow: 0 30px 60px -32px rgb(0 0 0 / 0.65);
   --overlay: rgb(3 7 11 / 0.55);
+
+  /* Schrift für Notiztext; ohne eigene Angabe die normale Schrift */
+  --font-note: inherit;
+  /* Text und aktiver Knopf direkt auf dem Seitengrund (Kopfzeile) */
+  --on-bg: var(--text);
+  --on-bg-muted: var(--text-muted);
+  --on-bg-accent: var(--accent);
+  --pill-active-bg: var(--accent-soft);
+  --pill-active-ink: var(--accent);
+  /* Beschriftungen: Großbuchstaben und wie stark sie gesperrt sind (1 = volle Sperrung) */
+  --caps: uppercase;
+  --tracking: 1;
+  /* Strichstärke großer, leichter Schrift (Überschriften, Zahlen) */
+  --weight-display: 300;
+  --radius-control: 999px;
+  /* Naht um Kacheln und unter der Kopfzeile; ohne Naht unsichtbar */
+  --stitch: 0 solid transparent;
+  --seam: 0 solid transparent;
+  --seam-gap: 0px;
+
+  /* Uhren: Klappen der Flip-Uhr und die schwarzen Zifferblätter, in jedem Theme gleich */
+  --flip-bg: #14161a;
+  --flip-ink: #f1efe9;
+  --flip-split: rgb(0 0 0 / 0.6);
+  --dial: #0f1012;
+  --dial-disc: #17191c;
+  --dial-ink: #f1efe9;
+  --dial-ink-dim: rgb(241 239 233 / 0.46);
+  --dial-case: #b4b7bb;
+  --dial-accent: #54e07c;
 }
 
 /* Eclipse – fast schwarz mit warmem Bernstein */
@@ -113,4 +143,122 @@
 
   --shadow: 0 24px 50px -30px rgb(20 40 60 / 0.35);
   --overlay: rgb(20 33 45 / 0.25);
+}
+
+/* Notizbuch – gepunktete Seiten, auf einen Ledereinband genäht (Standard, hell) */
+:root[data-theme='notebook'] {
+  color-scheme: light;
+  --font: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: var(--font);
+  --font-note: 'Noteworthy', 'Marker Felt', 'Helvetica Neue', Helvetica, sans-serif;
+
+  /* Leder: Licht von oben, Schatten unten, darüber eine feine Narbung */
+  --bg: #6b4a33;
+  --bg-glow:
+    radial-gradient(120% 70% at 50% -10%, rgb(255 214 160 / 0.2), transparent 62%),
+    radial-gradient(120% 80% at 50% 115%, rgb(20 8 0 / 0.42), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bg-dots: transparent;
+
+  --surface: #f3ead0;
+  --surface-solid: #f6efd9;
+  --surface-2: #fbf7e8;
+  --surface-3: #e9dfbf;
+  --border: rgb(92 70 44 / 0.2);
+  --border-strong: rgb(92 70 44 / 0.42);
+  /* Punktraster wie im gepunkteten Notizbuch */
+  --highlight: radial-gradient(circle, rgb(92 70 44 / 0.3) 0.9px, transparent 1.25px) 8px 8px / 17px 17px;
+
+  --text: #33261b;
+  --text-muted: #665442;
+  --text-faint: #7a6652;
+
+  /* Petrol wie Leinen für Aktionen und Auswahl, Lesebändchen-Rot für „jetzt“ */
+  --accent: #1f6b6f;
+  --accent-ink: #fdf9ec;
+  --accent-soft: rgb(31 107 111 / 0.14);
+  --signal: #b83a2a;
+  --signal-glow: rgb(184 58 42 / 0.3);
+  --warn: #8f5a08;
+
+  --tick: rgb(51 38 27 / 0.8);
+  --tick-off: rgb(51 38 27 / 0.16);
+
+  --radius-lg: 10px;
+  --radius-md: 7px;
+  --radius-sm: 5px;
+  --radius-control: 8px;
+  --blur: 0px;
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 2px 3px rgb(24 10 0 / 0.28), 0 14px 24px -14px rgb(24 10 0 / 0.65);
+  --overlay: rgb(30 18 8 / 0.55);
+
+  --on-bg: #f6ecd6;
+  --on-bg-muted: #e3d0ae;
+  --on-bg-accent: #f6ecd6;
+  --weight-display: 400;
+  --pill-active-bg: var(--accent);
+  --pill-active-ink: var(--accent-ink);
+  --caps: none;
+  --tracking: 0.12;
+  --stitch: 1.5px dashed rgb(240 220 180 / 0.72);
+  --seam: 1.5px dashed rgb(240 220 180 / 0.72);
+  --seam-gap: 14px;
+}
+
+/* Notizbuch dunkel – schwarzes Papier auf dunklem Leder, für den Abend */
+:root[data-theme='notebook-dark'] {
+  color-scheme: dark;
+  --font: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: var(--font);
+  --font-note: 'Noteworthy', 'Marker Felt', 'Helvetica Neue', Helvetica, sans-serif;
+
+  --bg: #281b12;
+  --bg-glow:
+    radial-gradient(120% 70% at 50% -10%, rgb(255 190 130 / 0.12), transparent 62%),
+    radial-gradient(120% 80% at 50% 115%, rgb(0 0 0 / 0.5), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bg-dots: transparent;
+
+  --surface: #2b2622;
+  --surface-solid: #2f2a25;
+  --surface-2: #37312b;
+  --surface-3: #453d35;
+  --border: rgb(240 225 195 / 0.1);
+  --border-strong: rgb(240 225 195 / 0.26);
+  --highlight: radial-gradient(circle, rgb(240 225 195 / 0.17) 0.9px, transparent 1.25px) 8px 8px / 17px 17px;
+
+  --text: #efe6d2;
+  --text-muted: #b9aa92;
+  --text-faint: #a99a84;
+
+  --accent: #7cc4c0;
+  --accent-ink: #10302f;
+  --accent-soft: rgb(124 196 192 / 0.16);
+  --signal: #ea7a66;
+  --signal-glow: rgb(234 122 102 / 0.4);
+  --warn: #e0a84a;
+
+  --tick: rgb(239 230 210 / 0.82);
+  --tick-off: rgb(239 230 210 / 0.16);
+
+  --radius-lg: 10px;
+  --radius-md: 7px;
+  --radius-sm: 5px;
+  --radius-control: 8px;
+  --blur: 0px;
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 3px rgb(0 0 0 / 0.4), 0 14px 24px -14px rgb(0 0 0 / 0.8);
+  --overlay: rgb(8 5 3 / 0.62);
+
+  --on-bg: #eadcc0;
+  --on-bg-muted: #c2af8f;
+  --on-bg-accent: #eadcc0;
+  --weight-display: 400;
+  --pill-active-bg: var(--accent);
+  --pill-active-ink: var(--accent-ink);
+  --caps: none;
+  --tracking: 0.12;
+  --stitch: 1.5px dashed rgb(205 180 140 / 0.5);
+  --seam: 1.5px dashed rgb(205 180 140 / 0.5);
+  --seam-gap: 14px;
+  --flip-bg: #0f0d0c;
 }

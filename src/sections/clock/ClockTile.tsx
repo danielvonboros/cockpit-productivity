@@ -8,13 +8,15 @@ import { useNow } from '../../hooks/useNow';
 import { Tile } from '../../components/tile/Tile';
 import { FocusCard } from './FocusCard';
 import { StatCard } from './StatCard';
+import { CLOCK_FACE_COMPONENTS } from './clockFaces';
 import './clock.css';
 
 export function ClockTile() {
   const data = useAppData();
   const now = useNow(1000);
   const date = new Date(now);
-  const { hours, minutes, seconds } = clockParts(date);
+  const { hours, minutes } = clockParts(date);
+  const Face = CLOCK_FACE_COMPONENTS[data.settings.clockFace];
   const stats = dayStats(data, toLocalDate(date));
   const openToday = data.tasks.filter((task) => task.list === 'today' && !task.done);
   const name = data.settings.name.trim();
@@ -25,11 +27,8 @@ export function ClockTile() {
     <Tile label={`${weekday} · ${day}`} meta={<span className="mono">{timeContent.week(isoWeek(date))}</span>} className="tile--clock">
       <div className="clock">
         <div className="clock__main">
-          <time className="clock__time" dateTime={date.toISOString()}>
-            {hours}
-            <span className="clock__colon">:</span>
-            {minutes}
-            {data.settings.showSeconds && <span className="clock__sec">{seconds}</span>}
+          <time className="clock__face" dateTime={date.toISOString()} aria-label={`${hours}:${minutes}`} title={`${hours}:${minutes}`}>
+            <Face date={date} />
           </time>
           <p className="clock__greeting">
             {greeting(date)}

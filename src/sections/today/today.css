@@ -1,6 +1,6 @@
 .today__headline {
   font-size: 18px;
-  font-weight: 300;
+  font-weight: var(--weight-display);
   line-height: 1.35;
   text-wrap: balance;
 }

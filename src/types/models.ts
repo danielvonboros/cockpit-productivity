@@ -112,10 +112,13 @@ export interface TileConfig {
   size: TileSize;
 }
 
+// Zifferblatt der Uhr: Flip-Uhr oder eine der beiden Einzeigeruhren
+export type ClockFace = 'flip' | 'nova' | 'uno';
+
 export interface Settings {
   theme: ThemeSetting;
   name: string;
-  showSeconds: boolean;
+  clockFace: ClockFace;
   // Zeigt nur Uhr, Fokus und Pomodoro
   focusMode: boolean;
   layout: TileConfig[];

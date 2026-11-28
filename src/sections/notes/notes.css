@@ -24,6 +24,12 @@
   color: var(--accent);
 }
 
+.note-card__title span,
+.note-card__snippet,
+.note-editor__text {
+  font-family: var(--font-note);
+}
+
 .note-card__title span {
   overflow: hidden;
   white-space: nowrap;
@@ -74,7 +80,13 @@
     align-items: flex-start;
   }
 
-  .tile--notes .note-card__title span {
+  .tile--notes .note-card__title span,
+.note-card__snippet,
+.note-editor__text {
+  font-family: var(--font-note);
+}
+
+.note-card__title span {
     display: -webkit-box;
     white-space: normal;
     -webkit-line-clamp: 3;

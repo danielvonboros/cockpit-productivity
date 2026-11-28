@@ -1,6 +1,7 @@
 import type { AppData, Settings, TileConfig, TileId } from '../types/models';
 import { dataContent } from '../content/data';
 import { idlePhase } from '../lib/pomodoro';
+import { isClockFace } from '../lib/clockFaces';
 import { isTileSize } from '../lib/tiles';
 import { isThemeSetting } from '../theme/themes';
 import { normalizeBookmarks } from './bookmarkTree';
@@ -46,6 +47,7 @@ export function normalize(raw: unknown): AppData {
     ...base.settings,
     ...stored,
     theme: isThemeSetting(stored.theme) ? stored.theme : base.settings.theme,
+    clockFace: isClockFace(stored.clockFace) ? stored.clockFace : base.settings.clockFace,
     pomodoro: { ...base.settings.pomodoro, ...stored.pomodoro },
     layout: mergeLayout(stored.layout),
   };

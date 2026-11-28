@@ -45,7 +45,7 @@
   border-bottom: 1px solid transparent;
   background: none;
   font-size: 22px;
-  font-weight: 300;
+  font-weight: var(--weight-display);
   transition: border-color 0.15s;
 }
 
@@ -62,8 +62,8 @@
   margin-right: 6px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.14em * var(--tracking));
+  text-transform: var(--caps);
   white-space: nowrap;
   color: var(--text-muted);
 }

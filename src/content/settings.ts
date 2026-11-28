@@ -1,3 +1,4 @@
+import type { ClockFace } from '../types/models';
 import type { ThemeSetting } from '../theme/themes';
 
 // Texte der Einstellungen
@@ -5,16 +6,19 @@ export const settingsContent = {
   label: 'Einstellungen',
   design: 'Design',
   themes: {
+    notebook: { label: 'Notizbuch', description: 'Gepunktete Seiten, auf Leder genäht' },
+    'notebook-dark': { label: 'Notizbuch dunkel', description: 'Schwarzes Papier für den Abend' },
     orbit: { label: 'Orbit', description: 'Dunkles Glas, kühles Cyan, rote Signale' },
     eclipse: { label: 'Eclipse', description: 'Fast schwarz mit warmem Bernstein' },
     paper: { label: 'Paper', description: 'Hell, ruhig, viel Luft' },
-    auto: { label: 'Automatisch', description: 'Folgt dem System: Orbit oder Paper' },
+    auto: { label: 'Automatisch', description: 'Folgt dem System: Notizbuch hell oder dunkel' },
   } satisfies Record<ThemeSetting, { label: string; description: string }>,
   personal: {
     heading: 'Persönlich',
     name: 'Name für die Begrüßung',
     namePlaceholder: 'optional',
-    showSeconds: 'Sekunden anzeigen',
+    clock: 'Uhr',
+    clockFaces: { flip: 'Flip', nova: 'Nova', uno: 'Uno' } satisfies Record<ClockFace, string>,
     focusMode: 'Fokusmodus',
     focusModeHint: 'Zeigt nur Uhr, Fokus und Pomodoro.',
   },

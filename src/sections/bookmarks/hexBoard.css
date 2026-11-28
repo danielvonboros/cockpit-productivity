@@ -218,7 +218,7 @@
   position: absolute;
   z-index: 6;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background: var(--surface-solid);
   font-size: 12px;

@@ -1,6 +1,8 @@
 import type { Settings } from '../../types/models';
 import { settingsContent } from '../../content/settings';
 import { updateSettings } from '../../data/settingsActions';
+import { CLOCK_FACES } from '../../lib/clockFaces';
+import { Segmented } from '../../components/segmented/Segmented';
 import { SwitchRow } from './SwitchRow';
 
 const content = settingsContent.personal;
@@ -18,7 +20,16 @@ export function PersonalSettings({ settings }: { settings: Settings }) {
           placeholder={content.namePlaceholder}
         />
       </label>
-      <SwitchRow label={content.showSeconds} checked={settings.showSeconds} onChange={(showSeconds) => updateSettings({ showSeconds })} />
+      <div className="setting-row">
+        <span>{content.clock}</span>
+        <Segmented
+          label={content.clock}
+          value={settings.clockFace}
+          options={CLOCK_FACES.map((face) => ({ value: face, label: content.clockFaces[face] }))}
+          onChange={(clockFace) => updateSettings({ clockFace })}
+          size="sm"
+        />
+      </div>
       <SwitchRow
         label={content.focusMode}
         hint={content.focusModeHint}

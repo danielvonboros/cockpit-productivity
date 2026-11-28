@@ -1,18 +1,17 @@
 import type { AppData, BookmarkLink, PomodoroSettings, Settings, Task, TileConfig } from '../types/models';
 import { starterContent } from '../content/starter';
 import { idlePhase } from '../lib/pomodoro';
-import { DEFAULT_THEME } from '../theme/themes';
+import { DEFAULT_THEME_SETTING } from '../theme/themes';
 import { newId } from './helpers';
 
-// Reihenfolge so gewählt, dass bei vier Spalten Uhr, Pomodoro und Heute eine Reihe füllen
-// und die 2×2 großen Lesezeichen neben Aufgaben und Notizen stehen
+// Bei drei Spalten ohne Lücke: Uhr und Pomodoro, dann Heute, Aufgaben und Notizen, darunter die Lesezeichen über die ganze Breite
 export const DEFAULT_LAYOUT: TileConfig[] = [
   { id: 'clock', visible: true, size: 2 },
   { id: 'pomodoro', visible: true, size: 1 },
   { id: 'today', visible: true, size: 1 },
-  { id: 'bookmarks', visible: true, size: 4 },
   { id: 'tasks', visible: true, size: 1 },
   { id: 'notes', visible: true, size: 1 },
+  { id: 'bookmarks', visible: true, size: 8 },
 ];
 
 export const DEFAULT_POMODORO: PomodoroSettings = {
@@ -27,9 +26,9 @@ export const DEFAULT_POMODORO: PomodoroSettings = {
 
 export function defaultSettings(): Settings {
   return {
-    theme: DEFAULT_THEME,
+    theme: DEFAULT_THEME_SETTING,
     name: '',
-    showSeconds: true,
+    clockFace: 'flip',
     focusMode: false,
     layout: DEFAULT_LAYOUT.map((tile) => ({ ...tile })),
     pomodoro: { ...DEFAULT_POMODORO },

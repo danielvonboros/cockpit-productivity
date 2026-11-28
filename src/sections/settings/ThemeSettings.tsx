@@ -1,11 +1,13 @@
 import { settingsContent } from '../../content/settings';
 import { updateSettings } from '../../data/settingsActions';
-import { THEMES, type ThemeSetting } from '../../theme/themes';
+import { AUTO_THEMES, THEMES, type ThemeId, type ThemeSetting } from '../../theme/themes';
 
-// „Automatisch“ zeigt je zwei Farben des dunklen und des hellen Themes
+const swatches = (id: ThemeId) => THEMES.find((theme) => theme.id === id)?.swatches ?? [];
+
+// „Automatisch“ steht vorn und zeigt je zwei Farben des hellen und des dunklen Themes
 const THEME_OPTIONS: { id: ThemeSetting; swatches: readonly string[] }[] = [
+  { id: 'auto', swatches: [...swatches(AUTO_THEMES.light).slice(0, 2), ...swatches(AUTO_THEMES.dark).slice(0, 2)] },
   ...THEMES,
-  { id: 'auto', swatches: [THEMES[0].swatches[0], THEMES[0].swatches[2], THEMES[2].swatches[0], THEMES[2].swatches[2]] },
 ];
 
 export function ThemeSettings({ theme }: { theme: ThemeSetting }) {

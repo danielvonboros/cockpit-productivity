@@ -33,6 +33,11 @@ export function clockParts(date: Date) {
   return { hours: pad(date.getHours()), minutes: pad(date.getMinutes()), seconds: pad(date.getSeconds()) };
 }
 
+// Winkel des einzigen Zeigers einer Einzeigeruhr in Grad: eine Umdrehung in 12 Stunden
+export function hourHandAngle(date: Date): number {
+  return ((date.getHours() % 12) + date.getMinutes() / 60) * 30;
+}
+
 // Countdown als "mm:ss"; die Minuten dürfen über 59 gehen
 export function formatCountdown(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));

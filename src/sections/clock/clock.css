@@ -19,32 +19,13 @@
   min-width: 0;
 }
 
-.clock__time {
+.clock__face {
   display: flex;
-  align-items: flex-start;
-  font-size: clamp(68px, 14cqi, 156px);
-  font-weight: 200;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-}
-
-.clock__colon {
-  opacity: 0.4;
-  margin: 0 0.01em;
-}
-
-.clock__sec {
-  margin: 0.22em 0 0 0.4em;
-  font-size: 0.24em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-muted);
 }
 
 .clock__greeting {
   font-size: clamp(18px, 2.4cqi, 24px);
-  font-weight: 300;
+  font-weight: var(--weight-display);
   color: var(--text-muted);
 }
 
@@ -92,7 +73,7 @@
   outline: none;
   background: none;
   font-size: clamp(18px, 2.6cqi, 24px);
-  font-weight: 300;
+  font-weight: var(--weight-display);
   transition: border-color 0.15s;
 }
 
@@ -139,8 +120,8 @@
   margin-bottom: 2px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.14em * var(--tracking));
+  text-transform: var(--caps);
   color: var(--text-muted);
 }
 

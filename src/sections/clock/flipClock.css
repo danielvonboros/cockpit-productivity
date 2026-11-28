@@ -1,0 +1,84 @@
+/* Höhe einer Klappe; alle anderen Maße leiten sich daraus ab */
+.flip-clock {
+  --flip-h: clamp(96px, 17cqi, 164px);
+  display: flex;
+  gap: calc(var(--flip-h) * 0.08);
+}
+
+.flip-card {
+  position: relative;
+  flex: none;
+  width: var(--flip-h);
+  height: var(--flip-h);
+  border-radius: calc(var(--flip-h) * 0.08);
+  color: var(--flip-ink);
+  font-size: calc(var(--flip-h) * 0.72);
+  font-weight: 700;
+  line-height: var(--flip-h);
+  letter-spacing: -0.03em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  perspective: calc(var(--flip-h) * 5);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.3),
+    0 calc(var(--flip-h) * 0.1) calc(var(--flip-h) * 0.16) calc(var(--flip-h) * -0.1) rgb(0 0 0 / 0.55);
+}
+
+/* Fuge zwischen oberer und unterer Hälfte */
+.flip-card::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--flip-split);
+}
+
+.flip-card__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--flip-bg);
+}
+
+.flip-card__half--top {
+  top: 0;
+  border-radius: calc(var(--flip-h) * 0.08) calc(var(--flip-h) * 0.08) 0 0;
+  /* Die obere Hälfte fängt etwas Licht */
+  background-image: linear-gradient(rgb(255 255 255 / 0.08), transparent);
+}
+
+.flip-card__half--bottom {
+  bottom: 0;
+  border-radius: 0 0 calc(var(--flip-h) * 0.08) calc(var(--flip-h) * 0.08);
+}
+
+/* Jede Hälfte zeigt ihren Teil einer Ziffernzeile in voller Höhe */
+.flip-card__digits {
+  display: block;
+  height: var(--flip-h);
+}
+
+.flip-card__half--bottom .flip-card__digits {
+  transform: translateY(-50%);
+}
+
+.flip-card__flap {
+  z-index: 2;
+  backface-visibility: hidden;
+}
+
+.flip-card__flap--top {
+  transform-origin: bottom;
+  animation: flip-down 0.26s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+
+.flip-card__flap--bottom {
+  transform-origin: top;
+  transform: rotateX(90deg);
+  animation: flip-up 0.3s 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

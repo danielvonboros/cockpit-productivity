@@ -49,5 +49,5 @@
   align-items: center;
   gap: 14px;
   padding: 80px 0;
-  color: var(--text-muted);
+  color: var(--on-bg-muted);
 }

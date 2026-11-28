@@ -1,0 +1,82 @@
+/* Schwarzes Zifferblatt der Einzeigeruhren; die Farben stehen als --dial-* im Theme */
+.dial {
+  display: block;
+  width: clamp(176px, 30cqi, 250px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35));
+}
+
+.dial__case {
+  fill: var(--dial-case);
+}
+
+.dial__face {
+  fill: var(--dial);
+}
+
+.dial__disc {
+  fill: var(--dial-disc);
+}
+
+.dial__tick {
+  stroke: var(--dial-ink);
+}
+
+.dial__tick--dim {
+  stroke: var(--dial-ink-dim);
+  stroke-width: 0.8;
+}
+
+.dial__tick--hour {
+  stroke-width: 1.5;
+}
+
+.dial__tick--half {
+  stroke-width: 1.1;
+}
+
+.dial__tick--quarter {
+  stroke-width: 0.9;
+}
+
+.dial__tick--five {
+  stroke-width: 0.7;
+}
+
+.dial__numeral {
+  fill: var(--dial-ink);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dial__numeral--dim {
+  fill: var(--dial-ink-dim);
+  font-size: 10px;
+}
+
+.dial__hand--nova {
+  stroke: var(--dial-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.dial__hand--uno {
+  fill: var(--dial-ink);
+}
+
+.dial__needle,
+.dial__tail {
+  stroke: var(--dial-ink);
+  stroke-linecap: round;
+}
+
+.dial__needle {
+  stroke-width: 1.5;
+}
+
+.dial__tail {
+  stroke-width: 4.5;
+}

@@ -19,8 +19,8 @@
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.14em * var(--tracking));
+  text-transform: var(--caps);
   transition: background 0.15s, color 0.15s;
 }
 

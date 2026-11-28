@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T10:33:10+00:00",
+  "title": "Design System: Cockpit",
+  "extensions": {
+    "colorMeta": {
+      "leather": {
+        "role": "neutral",
+        "displayName": "Cognac-Leder",
+        "canonical": "#6b4a33",
+        "tonalRamp": [
+          "#30251d",
+          "#564031",
+          "#7f5b42",
+          "#aa7651",
+          "#bb957b",
+          "#ccb4a4",
+          "#dfd3cb",
+          "#f5f2f0"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Seite",
+        "canonical": "#f3ead0",
+        "tonalRamp": [
+          "#362e17",
+          "#635324",
+          "#94792e",
+          "#c8a234",
+          "#d1b565",
+          "#dac896",
+          "#e6dec4",
+          "#f7f4ee"
+        ]
+      },
+      "page-solid": {
+        "role": "neutral",
+        "displayName": "Seite ohne Raster",
+        "canonical": "#f6efd9",
+        "tonalRamp": [
+          "#362f16",
+          "#645423",
+          "#967c2b",
+          "#cba631",
+          "#d3b863",
+          "#dbca95",
+          "#e7dec3",
+          "#f7f5ee"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Karte",
+        "canonical": "#fbf7e8",
+        "tonalRamp": [
+          "#393114",
+          "#69591e",
+          "#9d8424",
+          "#d6b126",
+          "#dbc05b",
+          "#e0cf90",
+          "#eae1c1",
+          "#f8f5ed"
+        ]
+      },
+      "card-pressed": {
+        "role": "neutral",
+        "displayName": "Karte gedrückt",
+        "canonical": "#e9dfbf",
+        "tonalRamp": [
+          "#332d19",
+          "#5d5129",
+          "#8b7737",
+          "#bb9e41",
+          "#c7b26f",
+          "#d4c79c",
+          "#e3ddc7",
+          "#f6f4ef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinte",
+        "canonical": "#33261b",
+        "tonalRamp": [
+          "#2e261e",
+          "#544233",
+          "#7b5e46",
+          "#a47a57",
+          "#b7997f",
+          "#c9b7a6",
+          "#ded4cc",
+          "#f5f2f0"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Tinte gedämpft",
+        "canonical": "#665442",
+        "tonalRamp": [
+          "#2c2621",
+          "#4f4338",
+          "#73614e",
+          "#987e63",
+          "#ae9b87",
+          "#c4b8ac",
+          "#dbd5cf",
+          "#f4f2f1"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Tinte blass",
+        "canonical": "#7a6652",
+        "tonalRamp": [
+          "#2b2621",
+          "#4e4339",
+          "#716150",
+          "#967e65",
+          "#ad9b89",
+          "#c3b8ad",
+          "#dbd5cf",
+          "#f4f2f1"
+        ]
+      },
+      "petrol": {
+        "role": "primary",
+        "displayName": "Leinen-Petrol",
+        "canonical": "#1f6b6f",
+        "tonalRamp": [
+          "#173435",
+          "#255e61",
+          "#308c91",
+          "#37bdc4",
+          "#68c9ce",
+          "#98d5d8",
+          "#c5e4e6",
+          "#eef6f7"
+        ]
+      },
+      "on-petrol": {
+        "role": "neutral",
+        "displayName": "Text auf Petrol",
+        "canonical": "#fdf9ec",
+        "tonalRamp": [
+          "#3b3111",
+          "#6e5a18",
+          "#a6851b",
+          "#e3b319",
+          "#e4c252",
+          "#e6d08a",
+          "#ede2bd",
+          "#f8f6ec"
+        ]
+      },
+      "ribbon-red": {
+        "role": "secondary",
+        "displayName": "Lesebändchen-Rot",
+        "canonical": "#b83a2a",
+        "tonalRamp": [
+          "#371916",
+          "#652a22",
+          "#97372b",
+          "#cc412f",
+          "#d46f62",
+          "#dc9c94",
+          "#e7c7c3",
+          "#f7efed"
+        ]
+      },
+      "mustard": {
+        "role": "tertiary",
+        "displayName": "Senf",
+        "canonical": "#8f5a08",
+        "tonalRamp": [
+          "#3e2b0f",
+          "#734e14",
+          "#ad7114",
+          "#ed960e",
+          "#ecac4a",
+          "#ebc385",
+          "#efdbbb",
+          "#f9f4eb"
+        ]
+      },
+      "thread": {
+        "role": "neutral",
+        "displayName": "Faden",
+        "canonical": "#f0dcb4",
+        "tonalRamp": [
+          "#382c15",
+          "#674f20",
+          "#9a7427",
+          "#d1992a",
+          "#d7af5e",
+          "#dec592",
+          "#e9dcc2",
+          "#f7f4ed"
+        ]
+      },
+      "on-leather": {
+        "role": "neutral",
+        "displayName": "Text auf Leder",
+        "canonical": "#f6ecd6",
+        "tonalRamp": [
+          "#372d15",
+          "#655021",
+          "#98752a",
+          "#ce9c2e",
+          "#d5b161",
+          "#dcc694",
+          "#e8dcc2",
+          "#f7f4ed"
+        ]
+      },
+      "on-leather-muted": {
+        "role": "neutral",
+        "displayName": "Text auf Leder gedämpft",
+        "canonical": "#e3d0ae",
+        "tonalRamp": [
+          "#332a1a",
+          "#5d4b2a",
+          "#8a6c37",
+          "#ba8f41",
+          "#c7a76f",
+          "#d4c09c",
+          "#e3d9c7",
+          "#f6f3ef"
+        ]
+      },
+      "flip-black": {
+        "role": "neutral",
+        "displayName": "Klappe",
+        "canonical": "#14161a",
+        "tonalRamp": [
+          "#23252a",
+          "#3c414a",
+          "#555d6c",
+          "#6d788e",
+          "#8f97a7",
+          "#b1b5bf",
+          "#d1d4d9",
+          "#f1f2f3"
+        ]
+      },
+      "dial-black": {
+        "role": "neutral",
+        "displayName": "Zifferblatt",
+        "canonical": "#0f1012",
+        "tonalRamp": [
+          "#242529",
+          "#3f4248",
+          "#595e68",
+          "#727a89",
+          "#9398a3",
+          "#b3b6bd",
+          "#d2d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "dial-green": {
+        "role": "secondary",
+        "displayName": "Nova-Grün",
+        "canonical": "#54e07c",
+        "tonalRamp": [
+          "#14381e",
+          "#1f6834",
+          "#259c47",
+          "#27d459",
+          "#5cda80",
+          "#91dfa7",
+          "#c1e9cc",
+          "#edf8f0"
+        ]
+      },
+      "night-leather": {
+        "role": "neutral",
+        "displayName": "Leder bei Nacht",
+        "canonical": "#281b12",
+        "tonalRamp": [
+          "#30241c",
+          "#58402f",
+          "#815b40",
+          "#ad754e",
+          "#bd9578",
+          "#ceb4a2",
+          "#e0d3ca",
+          "#f5f2ef"
+        ]
+      },
+      "night-page": {
+        "role": "neutral",
+        "displayName": "Schwarzes Papier",
+        "canonical": "#2b2622",
+        "tonalRamp": [
+          "#292623",
+          "#4a433d",
+          "#6b5f56",
+          "#8c7c6f",
+          "#a59a90",
+          "#bfb7b1",
+          "#d9d5d2",
+          "#f3f2f1"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Karte bei Nacht",
+        "canonical": "#37312b",
+        "tonalRamp": [
+          "#292623",
+          "#4a433d",
+          "#6b6156",
+          "#8d7e6e",
+          "#a69b90",
+          "#bfb8b1",
+          "#d9d5d2",
+          "#f3f2f1"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Tinte bei Nacht",
+        "canonical": "#efe6d2",
+        "tonalRamp": [
+          "#332b1a",
+          "#5d4d2a",
+          "#897038",
+          "#b99442",
+          "#c6ab70",
+          "#d3c29d",
+          "#e3dac7",
+          "#f6f4ef"
+        ]
+      },
+      "night-petrol": {
+        "role": "primary",
+        "displayName": "Petrol bei Nacht",
+        "canonical": "#7cc4c0",
+        "tonalRamp": [
+          "#1c302f",
+          "#2f5855",
+          "#40817d",
+          "#4eada8",
+          "#79bdb9",
+          "#a2cecb",
+          "#cae0df",
+          "#eff5f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Aufgaben, Einträge, Dialoge."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Titel von Kacheln und Gruppen, normale Schreibweise."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Satz der Tagesübersicht und Fokus-Titel."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Restzeit des Timers, Ziffern gleicher Breite."
+      },
+      "flip": {
+        "displayName": "Flip",
+        "purpose": "Nur die Ziffern der Flip-Uhr."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Nur Titel und Text von Notizen."
+      }
+    },
+    "shadows": [
+      {
+        "name": "page",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.6), 0 2px 3px rgb(24 10 0 / 0.28), 0 14px 24px -14px rgb(24 10 0 / 0.65)",
+        "purpose": "Jede Kachel: Papier liegt auf Leder."
+      },
+      {
+        "name": "flip-card",
+        "value": "0 2px 3px rgb(0 0 0 / 0.3), 0 16px 26px -16px rgb(0 0 0 / 0.55)",
+        "purpose": "Die Klappen der Flip-Uhr."
+      },
+      {
+        "name": "dial",
+        "value": "drop-shadow(0 10px 14px rgb(0 0 0 / 0.35))",
+        "purpose": "Die Analoguhren."
+      }
+    ],
+    "motion": [
+      {
+        "name": "flip-down",
+        "value": "0.26s cubic-bezier(0.55, 0, 0.9, 0.4)",
+        "purpose": "Obere Hälfte der Klappe fällt herunter."
+      },
+      {
+        "name": "flip-up",
+        "value": "0.3s cubic-bezier(0.16, 1, 0.3, 1), 0.26s Verzögerung",
+        "purpose": "Untere Hälfte klappt auf."
+      },
+      {
+        "name": "state",
+        "value": "0.15s",
+        "purpose": "Farb- und Kantenwechsel bei Zuständen."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "two-columns",
+        "value": "760px"
+      },
+      {
+        "name": "three-columns",
+        "value": "1200px"
+      },
+      {
+        "name": "four-columns",
+        "value": "1900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hauptknopf",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Die eine Hauptaktion einer Ansicht.",
+      "html": "<button class=\"ds-btn-primary\">Erledigt</button>",
+      "css": ".ds-btn-primary { height: 38px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: var(--accent-ink); font: 600 14px var(--font); cursor: pointer; transition: filter 0.15s; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Knopf",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Normale Aktion auf einer Seite oder in der Kopfzeile.",
+      "html": "<button class=\"ds-btn\">Timer starten</button>",
+      "css": ".ds-btn { height: 38px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface-2); color: var(--text); font: 500 14px var(--font); cursor: pointer; transition: background 0.15s; } .ds-btn:hover { background: var(--surface-3); } .ds-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Feld",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Texteingabe in Dialogen und Einstellungen.",
+      "html": "<input class=\"ds-field\" placeholder=\"Adresse, z. B. notion.so\" />",
+      "css": ".ds-field { width: 240px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: 14px var(--font); caret-color: var(--accent); transition: border-color 0.15s; } .ds-field::placeholder { color: var(--text-faint); } .ds-field:focus { outline: none; border-color: var(--accent); }"
+    },
+    {
+      "name": "Vorschlag",
+      "kind": "chip",
+      "refersTo": "card",
+      "description": "Aufgabe, die sich als Fokus anbietet.",
+      "html": "<button class=\"ds-chip\">Eine Sache als Fokus wählen</button>",
+      "css": ".ds-chip { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: none; color: var(--text-muted); font: 13px var(--font); cursor: pointer; transition: background 0.15s, color 0.15s; } .ds-chip:hover { background: var(--surface-3); color: var(--text); } .ds-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Kachel mit Naht",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Eine gepunktete Seite, auf das Leder genäht; darauf eine Karte.",
+      "html": "<div class=\"ds-leather\"><section class=\"ds-tile\"><h2 class=\"ds-tile-label\">Heute</h2><div class=\"ds-card\">Cockpit als neuen Tab einrichten</div></section></div>",
+      "css": ".ds-leather { padding: 18px; background: var(--bg); } .ds-tile { display: flex; flex-direction: column; gap: 16px; width: 280px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--highlight), var(--surface); box-shadow: var(--shadow); outline: var(--stitch); outline-offset: 5px; color: var(--text); font: 15px var(--font); } .ds-tile-label { margin: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); } .ds-card { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); }"
+    },
+    {
+      "name": "Umschalter",
+      "kind": "nav",
+      "refersTo": "card",
+      "description": "Wechsel zwischen wenigen Ansichten oder Werten.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-item\" aria-pressed=\"true\">Flip</button><button class=\"ds-seg-item\" aria-pressed=\"false\">Nova</button><button class=\"ds-seg-item\" aria-pressed=\"false\">Uno</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); } .ds-seg-item { padding: 7px 12px; border: 0; border-radius: calc(var(--radius-md) - 4px); background: none; color: var(--text-muted); font: 600 12px var(--font); cursor: pointer; transition: background 0.15s, color 0.15s; } .ds-seg-item:hover { color: var(--text); } .ds-seg-item[aria-pressed='true'] { background: var(--surface-3); color: var(--text); } .ds-seg-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Klappe der Flip-Uhr",
+      "kind": "custom",
+      "refersTo": "flip-card",
+      "description": "Eine Klappe mit zwei Ziffern; zwei davon bilden die Uhr.",
+      "html": "<div class=\"ds-flip\">11</div>",
+      "css": ".ds-flip { position: relative; width: 120px; height: 120px; border-radius: 10px; background: linear-gradient(rgb(255 255 255 / 0.08), transparent 50%), var(--flip-bg); color: var(--flip-ink); font: 700 86px/120px var(--font); letter-spacing: -0.03em; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 2px 3px rgb(0 0 0 / 0.3), 0 12px 19px -12px rgb(0 0 0 / 0.55); } .ds-flip::after { content: ''; position: absolute; top: calc(50% - 1px); left: 0; right: 0; height: 2px; background: var(--flip-split); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Das Notizbuch auf dem Schreibtisch",
+    "overview": " **Creative North Star: \"Das Notizbuch auf dem Schreibtisch\"**\n\nDas Cockpit sieht aus wie ein aufgeschlagenes Notizbuch: Jede Kachel ist eine gepunktete Seite, die mit sichtbarem Faden auf einen Ledereinband genäht ist. Die Vorbilder hat der Nutzer festgelegt: die Notizen-App von iOS 6, gepunktete Moleskine-Hefte und Leuchtturm 1917. Die Welt liefert Schrift, Palette, Dichte und die Naht. Aufbau, Navigation und Bedienelemente bleiben die eines Werkzeugs, das man dutzendfach am Tag benutzt.\n\nEs gibt zwei Fassungen derselben Welt: am Tag helle Seiten auf cognacbraunem Leder, am Abend schwarzes Papier auf dunklem Leder. Die Einstellung „Automatisch“ folgt dem System. Die älteren Designs Orbit, Eclipse und Paper bleiben wählbar, sind aber nicht Teil dieses Systems; neue Gestaltung richtet sich nach dem Notizbuch.",
+    "keyCharacteristics": [
+      "Seiten mit Punktraster auf einem Ledergrund, kein Glas und keine Leuchteffekte",
+      "Eine Naht aus gestricheltem Faden um jede Seite und unter der Kopfzeile",
+      "Dunkelbraune Tinte, Petrol für Aktionen, Lesebändchen-Rot für „jetzt“",
+      "Beschriftungen in normaler Schreibweise, ohne gesperrte Großbuchstaben",
+      "Kleine Radien und weiche Papierschatten",
+      "Eine Flip-Uhr mit schwarzen Klappen; wahlweise zwei schwarze Einzeigeruhren"
+    ],
+    "rules": [
+      {
+        "name": "Die Zwei-Farben-Regel",
+        "body": "Petrol heißt „das kannst du tun oder hast du gewählt“, Rot heißt „das läuft jetzt“. Keine der beiden Farben wird als Schmuck benutzt.",
+        "section": "colors"
+      },
+      {
+        "name": "Die Leder-Regel",
+        "body": "Auf dem Ledergrund steht nur, was zur Kopfzeile gehört. Inhalte liegen immer auf einer Seite.",
+        "section": "colors"
+      },
+      {
+        "name": "Die Notizblock-Regel",
+        "body": "Noteworthy steht ausschließlich für Notiztext. Knöpfe, Beschriftungen und Zahlen bleiben in Helvetica Neue.",
+        "section": "typography"
+      },
+      {
+        "name": "Die Klartext-Regel",
+        "body": "Beschriftungen stehen in normaler Schreibweise. Gesperrte Großbuchstaben gehören zum Orbit-Design und kommen im Notizbuch nicht vor.",
+        "section": "typography"
+      },
+      {
+        "name": "Die Papier-Regel",
+        "body": "Flächen sind deckend. Durchscheinende Flächen mit Unschärfe gibt es im Notizbuch nicht.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Inhalte auf eine Seite legen und Einträge darauf als Karten zeigen.",
+      "Petrol für Aktionen und Auswahl, Rot für das, was gerade läuft.",
+      "Neue Gestaltungswerte als Variable in `src/theme/themes.css` anlegen, für die helle und die dunkle Fassung.",
+      "Bewegung nur für Zustandswechsel einsetzen und reduzierte Bewegung beachten."
+    ],
+    "donts": [
+      "Keine durchscheinenden Flächen, Unschärfe oder Leuchtränder.",
+      "Keine gesperrten Großbuchstaben.",
+      "Noteworthy nicht außerhalb von Notiztext verwenden.",
+      "Die Naht nicht als Schmuck auf Karten, Knöpfe oder Dialoge übertragen.",
+      "Die Zifferblätter nicht einfärben; sie bleiben schwarz."
+    ]
+  }
+}

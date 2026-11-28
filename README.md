@@ -42,6 +42,9 @@ und Website haben also getrennte Daten (Umzug per Export/Import).
 
 ## Bedienung
 
+- **Uhr**: Flip-Uhr ohne Sekunden. Unter Einstellungen › Persönlich › Uhr stehen zwei Einzeigeruhren mit
+  schwarzem Blatt zur Wahl: **Nova** (kurzer grüner Zeiger am Rand, zwölf Striche) und **Uno** (ein Zeiger,
+  Skala auf 5 Minuten genau). Bei beiden braucht der Zeiger 12 Stunden für eine Umdrehung.
 - **Fokus**: eine Sache für jetzt. Aus „Heute“ wählen oder frei eintippen. Hat die Aufgabe Schritte,
   zeigt die Karte nur den nächsten.
 - **Aufgaben**: Heute, Später, Erledigt. Klick auf den Titel öffnet Schritte und Umbenennen.
@@ -78,8 +81,16 @@ Tabs ziehen per `storage`-Event nach.
 
 ## Themes
 
-Mitgeliefert: **Orbit** (Standard, nach der Vorlage), **Eclipse**, **Paper** und **Automatisch**
-(folgt dem System). Ein Theme ist nur ein Satz CSS-Variablen; Bausteine lesen ausschließlich diese.
+Standard ist **Notizbuch**: gepunktete Seiten, mit sichtbarer Naht auf einen Ledereinband genäht, angelehnt an
+die Notizen-App von iOS 6, gepunktete Moleskine-Hefte und Leuchtturm 1917. Es gibt eine helle und eine dunkle
+Fassung; die Einstellung **Automatisch** folgt dem System. Die früheren Designs **Orbit**, **Eclipse** und
+**Paper** bleiben wählbar. Wer vor 0.3.0 schon ein Design gewählt hatte, behält es und stellt unter
+Einstellungen › Design um.
+
+Ein Theme ist ein Satz CSS-Variablen; Bausteine lesen ausschließlich diese. Neben Farben steuert ein Theme
+auch Schrift (`--font`, `--font-note` für Notiztext), Radien, Schatten, den Seitengrund, das Muster der Kacheln
+(`--highlight`), Großbuchstaben und Sperrung der Beschriftungen (`--caps`, `--tracking`) und die Naht
+(`--stitch`, `--seam`). Der Orbit-Block in `themes.css` setzt die Werte, die andere Themes erben.
 
 Neues Theme:
 
@@ -88,7 +99,7 @@ Neues Theme:
 2. In `src/theme/themes.ts` einen Eintrag in `THEMES` ergänzen (Id, hell oder dunkel, Farbfelder)
 3. In `src/content/settings.ts` unter `themes` Name und Beschreibung eintragen
 
-Neben Farben lassen sich pro Theme auch Schrift (`--font`), Radien, Unschärfe und Hintergrund ändern.
+Produktfakten und Design-Regeln für spätere Gestaltungsarbeit stehen in `PRODUCT.md` und `DESIGN.md`.
 
 ## Konventionen
 
@@ -114,7 +125,7 @@ src/
   content/        alle deutschen Texte, eine Datei pro Bereich
   data/           Speicher (`store.ts`), Actions pro Bereich, Startdaten, Backup
   hooks/          gemeinsame React-Hooks: Uhrzeit, Theme, Toast, Rasterplatz einer Kachel
-  lib/            Hilfsfunktionen ohne Oberfläche: Datum, Wabenraster, Links, Pomodoro-Regeln, Ton, Kachelgrößen
+  lib/            Hilfsfunktionen ohne Oberfläche: Datum, Wabenraster, Links, Pomodoro-Regeln, Ton, Kachelgrößen, Zifferblätter
   theme/          Themes (Farben als CSS-Variablen) und Grundstile; `index.css` legt die Reihenfolge fest
   types/          Datenmodell (`models.ts`)
 public/           Favicon und `manifest.json` der Browser-Erweiterung
@@ -140,7 +151,7 @@ Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 
 | Section | Bausteine |
 | ------- | --------- |
-| `sections/clock` | `ClockTile`; `FocusCard` wählt zwischen `FocusPrompt` (Fokus festlegen) und `ActiveFocus` (aktueller Fokus); `StatCard`: Kennzahl mit Icon |
+| `sections/clock` | `ClockTile`; die Zifferblätter `FlipClock` (mit `FlipCard`), `NovaClock`, `UnoClock` und ihre Zuordnung in `clockFaces`; `FocusCard` wählt zwischen `FocusPrompt` (Fokus festlegen) und `ActiveFocus` (aktueller Fokus); `StatCard`: Kennzahl mit Icon |
 | `sections/pomodoro` | `PomodoroTile`; `Ruler`: Skala mit Restzeit; `ControlPad`: runde Steuerung; `PomodoroEngine`: beendet Phasen über alle Tabs hinweg; `TabTitle`: Restzeit im Tab-Titel |
 | `sections/today` | `TodayTile`; `briefing`: stellt aus den Daten zusammen, was heute ansteht (mit Test) |
 | `sections/tasks` | `TasksTile`; `TaskItem`: eine Aufgabe; `TaskDetail`: Titel und Schritte; `AddTaskForm` |
@@ -151,6 +162,14 @@ Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 ## Changelog
 
 Die Version steht in `package.json` und `public/manifest.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.3.0** (2026-11-28)
+- Neues Standard-Design „Notizbuch“ in heller und dunkler Fassung: gepunktete Seiten, Naht, Ledergrund,
+  ruhigere Beschriftungen. „Automatisch“ folgt dem System. Orbit, Eclipse und Paper bleiben wählbar.
+- Die Uhr ist eine Flip-Uhr ohne Sekunden; wahlweise die Einzeigeruhren Nova oder Uno mit schwarzem Blatt.
+  Die Einstellung „Sekunden anzeigen“ entfällt.
+- Standard-Layout ohne Lücke bei drei Spalten: Lesezeichen über die ganze Breite unter den anderen Kacheln.
+- Themes steuern jetzt auch Schrift für Notizen, Großbuchstaben, Sperrung, Eckenradius der Knöpfe und die Naht.
 
 **0.2.0** (2026-11-28)
 - Neue Kachel „Heute“: Tagesübersicht mit offenen Aufgaben, nächstem Schritt und Zahl der erledigten.

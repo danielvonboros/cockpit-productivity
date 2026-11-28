@@ -3,7 +3,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 4px;
+  padding: 0 4px var(--seam-gap);
+  border-bottom: var(--seam);
+}
+
+/* Die Kopfzeile liegt direkt auf dem Seitengrund, nicht auf einer Kachel */
+.brand .label,
+.topbar .icon-btn {
+  color: var(--on-bg-muted);
 }
 
 .brand {
@@ -19,9 +26,9 @@
 }
 
 .btn--pill.is-active {
-  background: var(--accent-soft);
+  background: var(--pill-active-bg);
   border-color: transparent;
-  color: var(--accent);
+  color: var(--pill-active-ink);
 }
 
 @media (max-width: 520px) {

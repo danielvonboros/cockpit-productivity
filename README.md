@@ -1,7 +1,7 @@
 # Cockpit
 
-Persönliches Dashboard als Startseite für jeden neuen Tab: Uhr mit Tagesfokus, Pomodoro, Aufgaben,
-Notizen und Lesezeichen. Die Kacheln verteilen sich je nach Fensterbreite auf 1 bis 4 Spalten.
+Persönliches Dashboard als Startseite für jeden neuen Tab: Uhr mit Tagesfokus, Pomodoro, Tagesübersicht,
+Aufgaben, Notizen und Lesezeichen. Die Kacheln verteilen sich je nach Fensterbreite auf 1 bis 4 Spalten.
 React, TypeScript und Vite – derselbe Stack wie die To-do-App.
 
 ## Starten
@@ -11,6 +11,7 @@ yarn
 yarn dev        # http://localhost:5173
 yarn build      # fertige Version in dist/
 yarn lint       # Code prüfen
+yarn test       # Tests der Tagesübersicht (läuft mit Node, ohne Zusatzpaket)
 ```
 
 ## Als neuen Tab einrichten
@@ -56,6 +57,9 @@ und Website haben also getrennte Daten (Umzug per Export/Import).
   Neu anlegen: das Symbol links in der Adressleiste (oder einen Link) auf die Kachel, in den Raum oder
   in einen Ordner ziehen, eine Adresse mit ⌘V einfügen oder über +. Tabs direkt aus der Tab-Leiste
   lassen die Browser nicht in Webseiten fallen.
+- **Heute**: die Tagesübersicht des Assistenten. Sie sagt, wie viele Aufgaben heute offen sind, nennt die
+  nächste (den Fokus zuerst, mit dem nächsten Schritt) und listet den Rest. Sie zeigt nur an; abgehakt
+  wird in der Aufgaben-Kachel. Mails, Asana und Erinnerungen kommen mit dem Login dazu.
 - **Fokusmodus** (oben rechts) blendet alles außer Uhr, Fokus und Pomodoro aus.
 - **Kacheln**: am Griff (erscheint beim Darüberfahren) verschieben. Größe über das Feld-Symbol
   daneben oder in den Einstellungen: 1 Feld, 2 nebeneinander, 4 als Quadrat, 8 so breit wie möglich
@@ -105,7 +109,7 @@ src/
   main.tsx        Einstieg: lädt Schrift und Grundstile, startet die App
   App.tsx         setzt das Theme, zeigt die Seite und lässt den Timer mitlaufen
   pages/          Dashboard: Kopfzeile, Raster aus Kacheln, Einstellungen; welche Section zu welcher Kachel gehört
-  sections/       eine Kachel pro Ordner (clock, pomodoro, tasks, notes, bookmarks) und settings
+  sections/       eine Kachel pro Ordner (clock, pomodoro, today, tasks, notes, bookmarks) und settings
   components/     wiederverwendbare Bausteine, ein Ordner pro Baustein
   content/        alle deutschen Texte, eine Datei pro Bereich
   data/           Speicher (`store.ts`), Actions pro Bereich, Startdaten, Backup
@@ -138,6 +142,7 @@ Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 | ------- | --------- |
 | `sections/clock` | `ClockTile`; `FocusCard` wählt zwischen `FocusPrompt` (Fokus festlegen) und `ActiveFocus` (aktueller Fokus); `StatCard`: Kennzahl mit Icon |
 | `sections/pomodoro` | `PomodoroTile`; `Ruler`: Skala mit Restzeit; `ControlPad`: runde Steuerung; `PomodoroEngine`: beendet Phasen über alle Tabs hinweg; `TabTitle`: Restzeit im Tab-Titel |
+| `sections/today` | `TodayTile`; `briefing`: stellt aus den Daten zusammen, was heute ansteht (mit Test) |
 | `sections/tasks` | `TasksTile`; `TaskItem`: eine Aufgabe; `TaskDetail`: Titel und Schritte; `AddTaskForm` |
 | `sections/notes` | `NotesTile`; `NoteEditor`: speichert beim Tippen; `noteText`: Titel und Auszug einer Notiz |
 | `sections/bookmarks` | `BookmarksTile`: Vorschau; `BookmarkSpace`: Raum zum Anordnen; `FolderView`: geöffneter Ordner; `BookmarkSheet`: Dialog zum Anlegen und Bearbeiten; `HexBoard` mit `LinkHex`, `FolderHex`, `HexShape`, `HexBadges`, `hexLayout` und `useHexDrag`; `Favicon`; `useUrlDrop`: Links von außen; `useElementSize` |
@@ -146,6 +151,11 @@ Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 ## Changelog
 
 Die Version steht in `package.json` und `public/manifest.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.2.0** (2026-11-28)
+- Neue Kachel „Heute“: Tagesübersicht mit offenen Aufgaben, nächstem Schritt und Zahl der erledigten.
+  Sie liest nur. Bestehende Layouts bekommen die Kachel am Ende, neue hinter dem Pomodoro.
+- `yarn test` prüft die Logik der Übersicht.
 
 **0.1.1** (2026-11-28)
 - Struktur nach dem Vorbild der Pixelgesellen-Website: `components/`, `sections/`, `pages/`, `content/`, `theme/`.

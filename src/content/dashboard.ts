@@ -5,6 +5,7 @@ export const dashboardContent = {
   tileLabels: {
     clock: 'Uhr & Fokus',
     pomodoro: 'Pomodoro',
+    today: 'Heute',
     tasks: 'Aufgaben',
     notes: 'Notizen',
     bookmarks: 'Lesezeichen',

@@ -101,7 +101,7 @@ export interface DayStats {
 
 // ── Layout und Einstellungen ───────────────────────
 
-export type TileId = 'clock' | 'pomodoro' | 'tasks' | 'notes' | 'bookmarks';
+export type TileId = 'clock' | 'pomodoro' | 'today' | 'tasks' | 'notes' | 'bookmarks';
 
 // Felder, die eine Kachel belegt: 1 = 1×1, 2 = 2×1, 4 = 2×2, 8 = 4×2 (Spalten begrenzt durch die Bildschirmbreite)
 export type TileSize = 1 | 2 | 4 | 8;

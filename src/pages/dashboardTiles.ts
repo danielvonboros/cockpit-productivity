@@ -5,11 +5,13 @@ import { ClockTile } from '../sections/clock/ClockTile';
 import { NotesTile } from '../sections/notes/NotesTile';
 import { PomodoroTile } from '../sections/pomodoro/PomodoroTile';
 import { TasksTile } from '../sections/tasks/TasksTile';
+import { TodayTile } from '../sections/today/TodayTile';
 
 // Welche Section hinter welcher Kachel steckt
 export const DASHBOARD_TILES: Record<TileId, ComponentType> = {
   clock: ClockTile,
   pomodoro: PomodoroTile,
+  today: TodayTile,
   tasks: TasksTile,
   notes: NotesTile,
   bookmarks: BookmarksTile,

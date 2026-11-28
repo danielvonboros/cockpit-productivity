@@ -1,0 +1,49 @@
+.today__headline {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.today__next {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-color: var(--border-strong);
+}
+
+.today__next-title {
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.today__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+}
+
+.today__title {
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.today__detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Steht immer unten in der Kachel, auch wenn wenig darüber ist */
+.today__pending {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-faint);
+}

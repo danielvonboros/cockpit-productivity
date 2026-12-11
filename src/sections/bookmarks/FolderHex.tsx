@@ -15,7 +15,7 @@ export function FolderHex({ folder, onOpen }: { folder: BookmarkFolder; onOpen: 
       <HexShape />
       <span className="hex-folder__preview">
         {folder.items.slice(0, 4).map((item) => (
-          <Favicon key={item.id} url={item.url} title={item.title} size="sm" />
+          <Favicon key={item.id + item.url} url={item.url} title={item.title} size="sm" />
         ))}
       </span>
       <span className="hex-node__title">{folder.name}</span>

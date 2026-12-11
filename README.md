@@ -57,6 +57,7 @@ und Website haben also getrennte Daten (Umzug per Export/Import).
   öffnet den Lesezeichen-Raum: dort per Ziehen auf dem Hexagon-Raster anordnen, ein Lesezeichen auf
   ein anderes ziehen ergibt einen Ordner, auf einen Ordner ziehen legt es hinein. Ordner öffnen sich
   wie auf dem iPhone und haben ihr eigenes Raster; über den Rand ziehen nimmt etwas heraus.
+  Ein Klick auf ein Lesezeichen öffnet die Seite in einem neuen Tab.
   Neu anlegen: das Symbol links in der Adressleiste (oder einen Link) auf die Kachel, in den Raum oder
   in einen Ordner ziehen, eine Adresse mit ⌘V einfügen oder über +. Tabs direkt aus der Tab-Leiste
   lassen die Browser nicht in Webseiten fallen.
@@ -73,6 +74,12 @@ und Website haben also getrennte Daten (Umzug per Export/Import).
 
 Alles liegt im `localStorage` des jeweiligen Browsers (Schlüssel `cockpit:data`). Die Erweiterung und
 `yarn dev` haben getrennte Speicher. Umziehen und sichern: Einstellungen › Daten › Exportieren / Importieren.
+
+Icons der Lesezeichen: Der Browser fragt zuerst die Seite selbst (`/favicon.ico`). Liegt dort keins, fragt er
+den Icon-Dienst von Google (`gstatic.com`); der erfährt dabei nur Protokoll und Hostnamen des Lesezeichens
+(z. B. `https://www.notion.so`), nie den Pfad. Lokale Adressen (`localhost`, IP-Adressen, `.local`, `.lan` …)
+werden dem Dienst nie genannt. Kennt auch er die Seite nicht, bleibt der Anfangsbuchstabe. Die Regel steht in
+`faviconSources` in `src/lib/links.ts`.
 
 `src/data/store.ts` ist die einzige Stelle, die speichert. Für Login und Sync wird später nur dieses
 Modul gegen einen API-Client getauscht; die Oberfläche nutzt ausschließlich `useAppData()` und die
@@ -162,6 +169,11 @@ Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 ## Changelog
 
 Die Version steht in `package.json` und `public/manifest.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.4.0** (2026-12-11)
+- Ein Klick auf ein Lesezeichen öffnet die Seite in einem neuen Tab; das Cockpit bleibt offen.
+- Mehr Lesezeichen zeigen ihr Icon: Liefert die Seite selbst keins, kommt es vom Icon-Dienst von Google
+  (siehe „Daten“). Vorher blieb es dann beim Buchstaben, etwa bei Notion, Asana oder Gmail.
 
 **0.3.0** (2026-11-28)
 - Neues Standard-Design „Notizbuch“ in heller und dunkler Fassung: gepunktete Seiten, Naht, Ledergrund,

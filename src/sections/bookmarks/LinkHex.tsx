@@ -6,9 +6,16 @@ import { HexShape } from './HexShape';
 
 export function LinkHex({ link }: { link: BookmarkLink }) {
   return (
-    <a className="hex-node" href={link.url} draggable={false} title={bookmarksContent.board.linkTitle(link.title, hostOf(link.url))}>
+    <a
+      className="hex-node"
+      href={link.url}
+      target="_blank"
+      rel="noreferrer"
+      draggable={false}
+      title={bookmarksContent.board.linkTitle(link.title, hostOf(link.url))}
+    >
       <HexShape />
-      <Favicon url={link.url} title={link.title} />
+      <Favicon key={link.url} url={link.url} title={link.title} />
       <span className="hex-node__title">{link.title}</span>
     </a>
   );

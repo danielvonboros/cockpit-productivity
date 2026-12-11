@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { faviconSources } from '../../lib/links';
 import './favicon.css';
 
 interface FaviconProps {
@@ -7,24 +8,29 @@ interface FaviconProps {
   size?: 'md' | 'sm';
 }
 
-// Icon der Seite mit einem Buchstaben als Ersatz; die Anfrage geht nur an die Seite selbst
+// Icon der Seite mit einem Buchstaben als Ersatz; probiert die Quellen aus faviconSources der Reihe nach
 export function Favicon({ url, title, size = 'md' }: FaviconProps) {
-  const [state, setState] = useState<'loading' | 'ok' | 'failed'>('loading');
-  const { origin, hostname } = new URL(url);
-  const letter = (title || hostname).trim().charAt(0).toUpperCase();
+  const sources = faviconSources(url);
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const failed = attempt >= sources.length;
+  const state = loaded ? 'ok' : failed ? 'failed' : 'loading';
+  const letter = (title || new URL(url).hostname).trim().charAt(0).toUpperCase();
+  const tryNext = () => setAttempt((current) => current + 1);
 
   return (
     <span className={`fav fav--${size} is-${state}`} aria-hidden="true">
-      {state !== 'ok' && <span className="fav__letter">{letter}</span>}
-      {state !== 'failed' && (
+      {!loaded && <span className="fav__letter">{letter}</span>}
+      {!failed && (
         <img
-          src={`${origin}/favicon.ico`}
+          key={attempt}
+          src={sources[attempt].src}
           alt=""
           loading="lazy"
           draggable={false}
           referrerPolicy="no-referrer"
-          onLoad={(event) => setState(event.currentTarget.naturalWidth > 1 ? 'ok' : 'failed')}
-          onError={() => setState('failed')}
+          onLoad={(event) => (event.currentTarget.naturalWidth >= sources[attempt].minWidth ? setLoaded(true) : tryNext())}
+          onError={tryNext}
         />
       )}
     </span>

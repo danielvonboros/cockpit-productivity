@@ -25,6 +25,26 @@ export function titleFromUrl(url: string): string {
 
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
+const LOCAL_HOST = /^\d+(\.\d+){3}$|\.(local|localhost|internal|lan|test|home\.arpa)$/;
+
+export interface FaviconSource {
+  src: string;
+  // Schmalere Bilder gelten als „kein Icon“: Zählpixel der Seite, Platzhalter des Dienstes
+  minWidth: number;
+}
+
+// Wo das Icon einer Seite gesucht wird, in dieser Reihenfolge: bei der Seite selbst, dann beim
+// Icon-Dienst von Google (gstatic.com). Der Dienst erfährt nur Protokoll und Hostnamen; lokale
+// Adressen nennt ihm niemand. Für unbekannte Seiten schickt er eine 16 px breite Weltkugel.
+export function faviconSources(url: string): FaviconSource[] {
+  const { origin, hostname } = new URL(url);
+  const own = { src: `${origin}/favicon.ico`, minWidth: 2 };
+  const isPublic = hostname.includes('.') && !hostname.includes(':') && !LOCAL_HOST.test(hostname);
+  if (!isPublic) return [own];
+  const service = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=64&url=${encodeURIComponent(origin)}`;
+  return [own, { src: service, minWidth: 17 }];
+}
+
 // Ob ein Ziehvorgang einen Link enthalten kann (lesen lässt er sich erst beim Loslassen)
 export function mayCarryLink(types: readonly string[]): boolean {
   if (types.includes(TILE_DRAG_TYPE)) return false;
